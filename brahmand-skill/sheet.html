@@ -52,9 +52,9 @@
     <filter id="felt" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7" result="warp"/>
       <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="shape"/>
-      <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="3" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.6 0 0 0 1.0" result="dk"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  1.6 0 0 0 -.72" result="lt"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.9 0 0 0 .5" result="dk"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0.8 0 0 0 -.48" result="lt"/>
       <feComposite in="dk" in2="shape" operator="in" result="dkIn"/>
       <feComposite in="lt" in2="shape" operator="in" result="ltIn"/>
       <feGaussianBlur in="shape" stdDeviation="5" result="bl"/>
