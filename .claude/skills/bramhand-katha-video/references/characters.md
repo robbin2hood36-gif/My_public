@@ -1,6 +1,7 @@
 # Characters · sheets and cast
 
-## Character sheets (approved design references; PNG next to the HTML source)
+## Character sheets (approved design references)
+The copies inside this skill are in `../sheets/`: full JPG plus readable parts `_p1…`. `../sheets/INDEX.md` lists every card and config. The originals (PNG + editable HTML) are in `brahmand-skill/`.
 | Sheet | File | Contents |
 |---|---|---|
 | Master style | `brahmand-skill/sheet.png` | face parts, eyes, lips, clothes, jewellery, FX, the full style recipe |
