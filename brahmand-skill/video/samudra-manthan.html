@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>Samudra Manthan · 30s</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;800&family=Cinzel:wght@600;700;800&family=Noto+Sans+Devanagari:wght@700;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}#stage{display:block}</style></head>
+<body>
+<script src="../lib.js"></script><script src="../kit.js"></script>
+<script>
+/* ===================== SAMUDRA MANTHAN · 30s · 16:9 =====================
+   Design/craft/bg: felt cut-out. Animation/3D: kathputli pins, parallax camera, rim, haze, rays.
+   window.renderFrame(t) draws the whole frame for time t (seconds). */
+const VW=1920,VH=1080,DUR=30;
+const svgNS='http://www.w3.org/2000/svg';
+const stage=document.createElementNS(svgNS,'svg');stage.id='stage';stage.setAttribute('width',VW);stage.setAttribute('height',VH);stage.setAttribute('viewBox',`0 0 ${VW} ${VH}`);document.body.appendChild(stage);
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const lerp=(a,b,x)=>a+(b-a)*x;
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+
+/* ---------- cast ---------- */
+const DG='#B8892A';
+const band=(c='#1a1020')=>g=>P(g,D('M-98 -8 Q-104 -96 -70 -106 L-60 -132 L-40 -108 L-20 -140 L0 -110 L20 -140 L40 -108 L60 -132 L70 -106 Q104 -96 98 -8 Q86 -60 0 -72 Q-86 -60 -98 -8Z'),c);
+const darkCrown=(o={})=>g=>kireet2(g,{c:DG,gem:RED,dot:'#3a0a10',...o});
+const stacheA=c=>g=>{for(const s of[-1,1])P(g,D(`M0 44 Q${s*26} 34 ${s*46} 46 Q${s*58} 54 ${s*54} 40 Q${s*62} 62 ${s*40} 58 Q${s*20} 50 0 52Z`),c,{st:false});};
+function wild(g,c='#141018'){P(g,D('M-110 -20 L-150 40 L-120 30 L-160 120 L-110 80 L-120 170 L-70 120 L-50 190 L0 130 L50 190 L70 120 L120 170 L110 80 L160 120 L120 30 L150 40 L110 -20 Q100 -126 0 -130 Q-100 -126 -110 -20Z'),c);}
+function boneRing(g){for(const sx of[-1,1])el(g,'circle',{cx:sx*98,cy:40,r:16,fill:'none',stroke:'#EFE6D2','stroke-width':7});}
+const AH={
+ daitya:{skin:'#6a3a8a',eyes:'glow',brows:'thick',mouth:'sly',tilak:'asura',ear:'kundal',blush:0,back:hairAsuraBack,front:g=>{band()(g);horns(g,'curve');},crown:darkCrown({s:.9,ty:4}),stache:stacheA('#1a1020')},
+ rakshas:{skin:'#4a7a3a',eyes:'bulge',brows:'thick',mouth:'tusks',mouthY:64,blush:0,back:g=>wild(g,'#2a1a10'),front:g=>{band('#2a1a10')(g);horns(g,'curve','#d8cdb0');},post:boneRing},
+ mahish:{skin:'#3a3040',eyes:'glow',brows:'thick',browC:'#120a10',mouth:'roar',mouthY:66,blush:0,nath:true,back:hairAsuraBack,front:g=>{horns(g,'buffalo');band('#1a1418')(g);},nose:false,
+   faceFn:g=>{P(g,E(0,0,100,112),'#3a3040');P(g,E(0,58,52,34),'#5a4a5a',{st:false});el(g,'ellipse',{cx:-16,cy:50,rx:6,ry:9,fill:'#120a10'});el(g,'ellipse',{cx:16,cy:50,rx:6,ry:9,fill:'#120a10'});}},
+ mayavi:{skin:'#2a5a5a',eyes:'hollow',brows:'angry',mouth:'snarl',blush:0,back:hairAsuraBack,front:g=>{band('#0a1414')(g);horns(g,'spikes');}},
+ rakshas2:{skin:'#8a4a2a',eyes:'angry',brows:'thick',mouth:'grin',blush:0,back:g=>wild(g,'#1a0a0a'),front:g=>{band('#1a0a0a')(g);horns(g,'ram','#d8cdb0');},stache:stacheA('#1a0a0a')},
+};
+const DH={
+ indra:{skin:'#E8B888',eyes:'open',mouth:'calm',tilak:'raja',ear:'kundal',back:hairRajaBack,crown:mukutRaja,stache:g=>S(g,'M-24 50 Q-10 42 0 48 Q10 42 24 50','#1c120c',5)},
+ agni:{skin:'#D9643A',eyes:'open',mouth:'calm',tilak:'chandan',ear:'kundal',back:g=>{for(let i=0;i<7;i++)P(g,D(`M${-90+i*30} -40 Q${-100+i*30} -150 ${-80+i*30} -190 Q${-60+i*30} -120 ${-60+i*30} -40Z`),i%2?'#F2A23A':'#E0501E',{st:false});},front:g=>hairKrishnaFront(g,'#3a1a0a'),crown:g=>kireet2(g,{s:.8,ty:-6,gem:'#F2A23A'})},
+ varun:{skin:'#4aa0b0',eyes:'open',mouth:'calm',tilak:'vaishnav',ear:'kundal',back:g=>hairKrishnaBack(g,'#0e2a3a'),front:g=>hairKrishnaFront(g,'#0e2a3a'),crown:g=>kireet2(g,{s:.85,gem:TEAL,c:'#d8c080'})},
+ vayu:{skin:'#C8D4DC',eyes:'open',mouth:'calm',tilak:'raja',ear:'kundal',back:hairRajaBack,front:g=>hairKrishnaFront(g,'#2a2a3a'),crown:g=>kireet2(g,{s:.8,gem:'#8fd3e8'})},
+ chandra:{skin:'#EDE8F0',eyes:'open',mouth:'smile',tilak:'chandan',ear:'kundal',back:g=>hairKrishnaBack(g,'#1a1a3a'),front:g=>hairKrishnaFront(g,'#1a1a3a'),crown:g=>{kireet2(g,{s:.8,gem:'#cfe0ff',c:'#d8d8e8'});crescent(g,20,-190,1.4);}},
+};
+const VISHNU={skin:'#3F6FCB',eyes:'divine',mouth:'smile',tilak:'vaishnav',ear:'kundal',back:g=>hairKrishnaBack(g,'#1d1f3a'),front:g=>hairKrishnaFront(g,'#1d1f3a'),crown:g=>kireet2(g,{gem:RED,halo:true})};
+const S0=.55, GROUND=300;
+const ASURAS=[['rakshas',-720,'#3a1a2a'],['mayavi',-960,'#1a2a2a'],['mahish',-1200,'#2a1a1a'],['rakshas2',-1440,'#4a1a1a'],['daitya',-1690,'#3a1a3a']];
+const DEVTAS=[['vayu',720,'#E8E2F0'],['agni',960,'#E07A1F'],['varun',1200,'#2E8C9C'],['chandra',1440,'#F1EBDD'],['indra',1690,'#F2C230']];
+const ARMS_A=[{x:-70,y:-250,a1:-70,a2:-20,back:true},{x:70,y:-250,a1:-60,a2:-30}];
+const ARMS_D=[{x:70,y:-250,a1:70,a2:20,back:true},{x:-70,y:-250,a1:60,a2:30}];
+const HAND_A=[[148,-215],[280,-198]], HAND_D=[[-148,-215],[-280,-198]];
+
+/* ---------- motion ---------- */
+const PER=2.4;
+const ropeS=t=>{const k=seg(t,4.2,5.4)*(1-seg(t,24.6,25.6)*.6);return 120*Math.sin(2*Math.PI*t/PER)*k;};   // rope position along length
+const pull=t=>{const k=seg(t,4.2,5.4)*(1-seg(t,24.6,25.6)*.6);return Math.cos(2*Math.PI*t/PER)*k;};        // + = moving toward asuras
+function mountainDY(t){return 95*seg(t,19.2,20.6)*(1-seg(t,21.2,22.6));}
+function mountainTilt(t){return 5*Math.sin(t*9)*seg(t,19.2,20.4)*(1-seg(t,21.2,22.4));}
+function kurmaY(t){return lerp(420,0,seg(t,20.2,22.2));}
+
+/* ---------- camera (per shot) ---------- */
+const SHOTS=[
+ {a:0,   b:5,   c0:{x:0,y:-140,z:.47},  c1:{x:0,y:-110,z:.55}},
+ {a:5,   b:11,  c0:{x:-260,y:-70,z:.64},c1:{x:260,y:-80,z:.66}},
+ {a:11,  b:15,  c0:{x:-1330,y:-90,z:1.02},c1:{x:-1420,y:-110,z:1.14}},
+ {a:15,  b:19,  c0:{x:1330,y:-90,z:1.02},c1:{x:1240,y:-110,z:1.14}},
+ {a:19,  b:24,  c0:{x:0,y:60,z:.86},   c1:{x:0,y:120,z:1.02}},
+ {a:24,  b:30,  c0:{x:0,y:-60,z:.9},   c1:{x:0,y:-170,z:.5}},
+];
+function camAt(t){const s=SHOTS.find(s=>t>=s.a&&t<s.b)||SHOTS[SHOTS.length-1];const x=ease((t-s.a)/(s.b-s.a));
+  const shake=(t>27&&t<28.2)?(1-(t-27)/1.2)*10:0;
+  return {x:lerp(s.c0.x,s.c1.x,x)+Math.sin(t*61)*shake,y:lerp(s.c0.y,s.c1.y,x)+Math.cos(t*47)*shake,z:lerp(s.c0.z,s.c1.z,x),shot:s};}
+function layer(p,f,cam){const z=cam.z*(1+(f-1)*.35);return grp(p,`translate(${VW/2} ${VH/2}) scale(${z}) translate(${-cam.x*f} ${-cam.y*f})`);}
+
+/* ---------- world pieces ---------- */
+const MT={top:-760,base:GROUND+10};
+const Rm=y=>{const k=(y-MT.top)/(MT.base-MT.top);return 46+250*Math.pow(Math.max(0,k),.9);};
+const FEAT=[];for(let i=0;i<46;i++)FEAT.push({phi:rnd(i)*Math.PI*2,y:lerp(-640,250,rnd(i+50)),kind:rnd(i+99)<.42?'tree':(rnd(i+7)<.5?'rock':'ledge'),s:.7+rnd(i+3)*.6});
+const COILS=[-360,-270,-180,-90];
+function mountain(p,t){const th=ropeS(t)/190;const g=grp(p,`translate(0 ${mountainDY(t)}) rotate(${mountainTilt(t)} 0 ${GROUND})`);
+  const outline=`M${-Rm(MT.base)} ${MT.base} L${-Rm(-600)} -600 Q${-52} ${MT.top-14} 0 ${MT.top-18} Q52 ${MT.top-14} ${Rm(-600)} -600 L${Rm(MT.base)} ${MT.base}Z`;
+  el(g,'path',{d:outline,fill:'#000',opacity:.35,transform:'translate(26 10)',filter:'url(#blur4)'});
+  P(g,D(outline),'#7a6440',{st:'#e8d8b0',inset:7});
+  // 3D side shading (right side darker, left lit) -> cylinder look
+  el(g,'path',{d:`M${Rm(MT.base)*.25} ${MT.base} L${Rm(-600)*.2} -600 Q30 ${MT.top} 0 ${MT.top-16} Q52 ${MT.top-14} ${Rm(-600)} -600 L${Rm(MT.base)} ${MT.base}Z`,fill:'#1a0e06',opacity:.32});
+  el(g,'path',{d:`M${-Rm(MT.base)} ${MT.base} L${-Rm(-600)} -600 Q-40 ${MT.top-8} -20 ${MT.top-12} L${-Rm(MT.base)*.55} ${MT.base}Z`,fill:'#fff3d0',opacity:.12});
+  // rotating surface features
+  const fs=FEAT.map(f=>({...f,a:f.phi+th})).filter(f=>Math.cos(f.a)>.08).sort((a,b)=>Math.cos(a.a)-Math.cos(b.a));
+  for(const f of fs){const r=Rm(f.y)*.92,x=r*Math.sin(f.a),c=Math.cos(f.a),sh=Math.sin(f.a)>.2?.75:1;const fg=grp(g,`translate(${x} ${f.y}) scale(${c*f.s} ${f.s})`,{opacity:sh});
+    if(f.kind==='tree'){P(fg,R(-5,0,10,24,3),'#5a3a1e',{st:false,sh:false});P(fg,C(0,-14,22),'#3a7a3a',{st:'#c8f0a8',inset:3});P(fg,C(-10,-4,14),'#2f6a32',{st:false,sh:false});}
+    else if(f.kind==='rock')P(fg,E(0,0,30,18),'#8a7a6a',{st:'#e0d4c0',inset:3});
+    else P(fg,D('M-40 0 Q0 -14 40 0 Q0 8 -40 0Z'),'#5a4a2a',{st:false,sh:false});}
+  // peak
+  P(g,D(`M-40 ${MT.top+20} Q0 ${MT.top-30} 40 ${MT.top+20} Q0 ${MT.top+34} -40 ${MT.top+20}Z`),'#b8a070',{st:false});
+  return g;}
+/* Vasuki: front coil arcs on the mountain (local to mountain group) + world ropes */
+function coilArc(i){const y1=COILS[i],y2=y1+44;return {x1:-Rm(y1)-6,y1,x2:Rm(y2)+6,y2,d:`M${-Rm(y1)-6} ${y1} Q0 ${y1+86} ${Rm(y2)+6} ${y2}`};}
+function snakeStroke(p,d,w,off,op={}){el(p,'path',{d,fill:'none',stroke:'#123a2e','stroke-width':w+6,'stroke-linecap':'round',opacity:.55,transform:'translate(5 7)',filter:'url(#blur3)'});
+  el(p,'path',{d,fill:'none',stroke:'#2E8C6E','stroke-width':w,'stroke-linecap':'round',filter:'url(#felt)'});
+  el(p,'path',{d,fill:'none',stroke:'#4fb08a','stroke-width':w*.36,'stroke-linecap':'round',opacity:.7,transform:'translate(0 -5)'});
+  el(p,'path',{d,fill:'none',stroke:'#1d5a46','stroke-width':w*.82,'stroke-dasharray':'10 26','stroke-dashoffset':off,opacity:.75});
+  el(p,'path',{d,fill:'none',stroke:'#F5C542','stroke-width':4.5,'stroke-dasharray':'2 34','stroke-dashoffset':off+18,'stroke-linecap':'round'});
+  el(p,'path',{d,fill:'none',stroke:'#c8f0d8','stroke-width':2,'stroke-dasharray':'7 6','stroke-dashoffset':off,opacity:.7});}
+function catmull(pts){let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  d+=` C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`;}return d;}
+function rot(px,py,cx,cy,deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [cx+(px-cx)*c-(py-cy)*s, cy+(px-cx)*s+(py-cy)*c];}
+function figPose(t,X,side,i){const pl=pull(t);const lean=-7*pl*(side==='A'?1:1)+Math.sin(t*1.3+i)*.8;const dx=-14*pl;const bob=Math.sin(2*Math.PI*t/2.5+i*.9)*4;
+  return {lean,dx,bob,Y0:GROUND-297*S0+bob};}
+function handsWorld(t,X,side,i){const ps=figPose(t,X,side,i);return (side==='A'?HAND_A:HAND_D).map(([lx,ly])=>rot(X+ps.dx+lx*S0,ps.Y0+ly*S0,X+ps.dx,GROUND,ps.lean));}
+function blinkOn(t,i){const fr=Math.floor(t*24)+i*29;return fr%(24*4+i*7)<3;}
+function drawFigure(p,t,X,side,i,key,cloth){const ps=figPose(t,X,side,i);const g=grp(p,`rotate(${ps.lean} ${X+ps.dx} ${GROUND}) translate(${X+ps.dx} ${ps.Y0}) scale(${S0})`,{filter:'url(#rim)'});
+  let hd=side==='A'?{...AH[key]}:{...DH[key]};const strain=pull(t)*(side==='A'?1:-1);
+  if(side==='D'){hd.mouth=strain>.55?'O':(key==='chandra'?'smile':'calm');if(blinkOn(t,i))hd.eyes='serene';if(strain>.55)hd.brows='angry';}
+  else if(blinkOn(t,i)&&hd.eyes!=='glow'&&hd.eyes!=='hollow')hd.eyes='serene';
+  fig2(g,{skin:hd.skin,cloth,border:side==='A'?DG:G,belt:side==='A'?'#2a1a30':'#B8312F',sash:side==='A'?'#7a1a2a':'#7A1E1E',wide:side==='A'?1.25:1,beadC:side==='A'?['#EFE6D2','#2a1a10']:[RED,G,'#FFF6E6'],head:hd,arms:side==='A'?ARMS_A:ARMS_D});
+  return g;}
+function fists(p,t){ASURAS.forEach(([k,X],i)=>{for(const [x,y] of handsWorld(t,X,'A',i))P(p,E(x,y,12,13.5),AH[k].skin,{st:false});});
+  DEVTAS.forEach(([k,X],i)=>{for(const [x,y] of handsWorld(t,X,'D',i))P(p,E(x,y,12,13.5),DH[k].skin,{st:false});});}
+function ropes(p,t){const s=ropeS(t),dy=mountainDY(t);
+  const c0=coilArc(COILS.length-1),c1=coilArc(0);
+  // left rope: from bottom coil left end -> asura hands -> Vasuki head
+  const L=[[c0.x1,c0.y1+dy]];ASURAS.forEach(([k,X],i)=>{const h=handsWorld(t,X,'A',i);L.push([(h[0][0]+h[1][0])/2,(h[0][1]+h[1][1])/2+6]);});
+  const head=vasukiHeadPos(t);L.push([head.x+70,head.y+170],[head.x+20,head.y+70]);
+  snakeStroke(p,catmull(L),30,-s);
+  // right rope: from top coil right end -> devta hands -> tail
+  const Rr=[[c1.x2,c1.y2+dy]];DEVTAS.forEach(([k,X],i)=>{const h=handsWorld(t,X,'D',i);Rr.push([(h[0][0]+h[1][0])/2,(h[0][1]+h[1][1])/2+6]);});
+  const tw=Math.sin(t*3)*14;Rr.push([1880,20+tw*.3],[1960,-30+tw],[1920,-90+tw]);
+  snakeStroke(p,catmull(Rr),26,s);}
+function coils(p,t){const s=ropeS(t);const g=grp(p,`translate(0 ${mountainDY(t)}) rotate(${mountainTilt(t)} 0 ${GROUND})`);for(let i=0;i<COILS.length;i++){snakeStroke(g,coilArc(i).d,28,s+i*40);}}
+function vasukiHeadPos(t){return {x:-1905+Math.sin(t*1.7)*8,y:-150+Math.sin(t*2.3)*10};}
+function vasukiHead(p,t){const h=vasukiHeadPos(t);const g=grp(p,`translate(${h.x} ${h.y}) rotate(${12+Math.sin(t*1.7)*4}) scale(1.05)`,{filter:'url(#rim)'});
+  cobra(g,'#2E8C6E');const crown=grp(g,'translate(0 -120) scale(.3)');kireet2(crown,{ty:60,gem:RED});
+  // poison breath toward asuras (phunkaar)
+  const br=Math.max(0,Math.sin(2*Math.PI*t/3.2));for(let i=0;i<6;i++){const k=((t*.9+i/6)%1);el(p,'circle',{cx:h.x+60+k*360,cy:h.y-30+k*40+Math.sin(i+t)*20,r:18+k*60,fill:'#7ac85a',opacity:(1-k)*.38*(.4+br*.6),filter:'url(#blur4)'});}}
+function ocean(p,t,f,y,cols,amp,speed,n=20){const off=(t*speed)%170;const g=grp(p,`translate(${-off} 0)`);
+  for(let r=0;r<cols.length;r++)for(let i=-n;i<n;i++){const x=i*170+(r%2)*85,yy=y+r*44+Math.sin(t*1.6+i*.7+r)*amp;P(g,D(`M${x} ${yy+60} q85 -86 170 0Z`),cols[r],{st:'#e8fbff',inset:5,sh:false});}}
+function whirl(p,t){const s=ropeS(t)/190;const k=.55+seg(t,24,26)*.7;const g=grp(p,`translate(0 ${GROUND+34})`);
+  for(let i=0;i<5;i++){const rx=(330+i*90)*k,ry=(42+i*13)*k;el(g,'ellipse',{rx,ry,fill:'none',stroke:i%2?'#e8fbff':'#8fd3e8','stroke-width':6-i*.6,'stroke-dasharray':`${30+i*8} ${22+i*6}`,'stroke-dashoffset':(s*300*(i%2?1:-1))+t*120*(i+1),opacity:.75-i*.1,filter:'url(#felt)'});}}
+function spray(p,t){const pl=Math.abs(pull(t));for(let i=0;i<26;i++){const k=((t*1.3+rnd(i))%1),side=i%2?1:-1;const x=side*(250+rnd(i+5)*200)+side*k*60,y=GROUND+20-k*(80+rnd(i+9)*120)+k*k*160;
+  el(p,'circle',{cx:x,cy:y,r:4+rnd(i+2)*6,fill:'#e8fbff',opacity:(1-k)*.8*pl});}}
+function shore(p,side){const s=side;const d=`M${s*560} ${GROUND+10} Q${s*600} ${GROUND-26} ${s*760} ${GROUND-18} L${s*2100} ${GROUND-20} L${s*2100} ${GROUND+160} L${s*560} ${GROUND+160}Z`;
+  P(p,D(d),'#6a5a4a',{st:'#d8c8a8',inset:8});for(let i=0;i<9;i++)P(p,E(s*(640+i*160),GROUND+40+(i%2)*30,48,20),'#5a4a3a',{st:false,sh:false});}
+function kurma(p,t){const y=GROUND+70+kurmaY(t);const g=grp(p,`translate(0 ${y}) scale(2.5)`,{filter:'url(#rim)'});
+  const gl=seg(t,20.4,21.4)*(1-seg(t,24.5,26));if(gl>0)el(g,'ellipse',{rx:230,ry:140,fill:'#FFD36B',opacity:.9*gl,filter:'url(#glow)'});
+  JIV.kurma(g);const c=grp(g,'translate(170 -30) scale(.22)');kireet2(c,{ty:60,gem:RED});tilak(grp(g,'translate(170 4) scale(.35)'),'vaishnav');}
+function vishnuGhost(p,t){const o=seg(t,20.6,21.8)*(1-seg(t,23.6,24.2));if(o<=0)return;const g=grp(p,'translate(760 -400) scale(1.2)',{opacity:o*.9});
+  el(g,'circle',{r:220,fill:'#8fd3ff',opacity:.4,filter:'url(#glow)'});head(g,0,0,1,VISHNU);}
+function halahal(p,t){const o=seg(t,25.4,27);if(o<=0)return;for(let i=0;i<22;i++){const k=((t*.35+rnd(i))%1);const x=(rnd(i+11)-.5)*700+Math.sin(t+i)*40,y=GROUND+20-k*900*o;
+  el(p,'circle',{cx:x,cy:y,r:(40+k*140)*o,fill:i%3?'#3a8a2a':'#6ac83a',opacity:(1-k)*.55*o,filter:'url(#blur4)'});}
+  el(p,'ellipse',{cx:0,cy:GROUND,rx:520*o,ry:120*o,fill:'#7af05a',opacity:.35*o,filter:'url(#glow)'});}
+
+/* ---------- text ---------- */
+const CAPS=[[.5,4.7,'Amrit ke liye... Devta aur Asur pehli baar ek saath aaye.'],[5.3,10.8,'Mandarachal parvat bana mathani, aur Vasuki naag bane rassi.'],
+ [11.3,14.8,'Asuron ne Vasuki ka mukh pakda... aur jhele uski zehreeli phunkaar.'],[15.3,18.8,'Devtaon ne poonchh thaami. Manthan shuru hua!'],
+ [19.3,23.8,'Parvat samudra mein doobne laga... tab Narayan ne Kurma avatar liya!'],[24.4,27,'Samudra ghooma, lehrein uthi...']];
+function txt(p,x,y,s,o){const e=el(p,'text',{x,y,'text-anchor':'middle',...o});e.textContent=s;return e;}
+function captions(p,t){for(const [a,b,s] of CAPS){if(t<a||t>b)continue;const o=Math.min(1,(t-a)/.25,(b-t)/.25);
+  txt(p,VW/2,VH-62,s,{'font-family':'Cinzel','font-weight':700,'font-size':44,fill:'#f6ecd6',opacity:o,style:'font-variant:small-caps;paint-order:stroke',stroke:'#120a06','stroke-width':7,'letter-spacing':1});}}
+function titles(p,t){
+  if(t<3.8){const o=Math.min(1,seg(t,.2,.8))*(1-seg(t,3.2,3.8));const sc=lerp(1.12,1,seg(t,.2,1.2));const g=grp(p,`translate(${VW/2} 300) scale(${sc})`,{opacity:o});
+    txt(g,0,0,'SAMUDRA MANTHAN',{'font-family':'Anton','font-size':150,fill:'#F5C542',stroke:'#3a0a0a','stroke-width':10,style:'paint-order:stroke','letter-spacing':4});
+    txt(g,0,8,'SAMUDRA MANTHAN',{'font-family':'Anton','font-size':150,fill:'none',stroke:'#7A1E1E','stroke-width':2,opacity:.0});
+    txt(g,0,86,'समुद्र मंथन · देवता vs असुर',{'font-family':'Noto Sans Devanagari','font-weight':800,'font-size':52,fill:'#fff6e0',stroke:'#120a06','stroke-width':7,style:'paint-order:stroke'});}
+  if(t>27.1){const o=seg(t,27.1,27.4);const pop=1+.25*(1-seg(t,27.1,27.5));const g=grp(p,`translate(${VW/2} 420) scale(${pop})`,{opacity:o});
+    txt(g,0,-150,'...par sabse pehle nikla',{'font-family':'Cinzel','font-weight':800,'font-size':58,fill:'#f6ecd6',stroke:'#120a06','stroke-width':7,style:'font-variant:small-caps;paint-order:stroke'});
+    txt(g,0,40,'HALAHAL VISH!',{'font-family':'Anton','font-size':170,fill:'#8af05a',stroke:'#0a2a06','stroke-width':12,style:'paint-order:stroke','letter-spacing':4});
+    if(t>28.3){const o2=seg(t,28.3,28.7);txt(g,0,150,'PART 2  →',{'font-family':'Anton','font-size':64,fill:'#F5C542',stroke:'#3a0a0a','stroke-width':7,style:'paint-order:stroke',opacity:o2});}}
+  // channel bug
+  txt(p,210,62,'BRAMHAND KATHA',{'font-family':'Cinzel','font-weight':800,'font-size':26,fill:'#f6ecd6',opacity:.7,'letter-spacing':3,stroke:'#000','stroke-width':3,style:'paint-order:stroke'});}
+
+/* ---------- frame ---------- */
+function cleanDefs(){for(const n of [...DEFS.children]){if(/^(sk|c)\d+$/.test(n.id))n.remove();}}
+window.renderFrame=function(t){
+  cleanDefs();while(stage.firstChild)stage.firstChild.remove();
+  const cam=camAt(t);
+  // sky
+  const dawn=seg(t,0,24)*(1-seg(t,25,28)*.6);const green=seg(t,25.5,27.5);
+  sky(stage,VW,VH,mix('#120c34','#3a1a4a',dawn),mix(mix('#5a3a6a','#f09a5a',dawn),'#3a6a2a',green*.7));
+  const far=layer(stage,.12,cam);el(far,'circle',{cx:-1400,cy:-500,r:240,fill:'#FFD36B',opacity:(.25+.4*dawn)*(1-green),filter:'url(#glow)'});PROP.surya(grp(far,`translate(-1400 ${-420+-160*dawn}) scale(.9)`,{opacity:(.5+.5*dawn)*(1-green)}));
+  for(let i=0;i<60;i++)el(far,'circle',{cx:(rnd(i)-.5)*4200,cy:-1100+rnd(i+40)*700,r:1.5+rnd(i+3)*2.5,fill:'#fff',opacity:(1-dawn)*.8});
+  rays(stage,VW*.42,7,VW,VH,.10+.08*dawn);
+  const mid=layer(stage,.35,cam);for(const [x,s] of[[-1500,3.2],[-700,2.2],[900,2.6],[1700,3.4]])PROP.kailash(grp(mid,`translate(${x} ${GROUND-120}) scale(${s})`,{opacity:.5,filter:'url(#haze)'}));
+  cloudAt(mid,-1200,-700,2.2,.6);cloudAt(mid,1300,-760,2,.6);cloudAt(mid,200,-1000,1.6,.5);
+  const sky2=layer(stage,.6,cam);vishnuGhost(sky2,t);
+  hazeBand(stage,VH*.48,140,VW,'#f0b07a',.18);
+  const L=layer(stage,1,cam);
+  ocean(L,t,1,GROUND-70,['#1E5E7C'],6,20,24);
+  kurma(L,t);
+  whirl(L,t);
+  mountain(L,t);coils(L,t);
+  const wk=1-.3*seg(t,20.2,21)*(1-seg(t,24.2,25));const wv=grp(L,'',{opacity:wk});ocean(wv,t,1,GROUND-10,['#1E6E8C','#2E8C9C'],7,-35,24);el(wv,'rect',{x:-3000,y:GROUND+100,width:6000,height:1400,fill:'#164a66',opacity:.85});
+  halahal(L,t);spray(L,t);
+  shore(L,-1);shore(L,1);
+  ASURAS.forEach(([k,X,c],i)=>drawFigure(L,t,X,'A',i,k,c));DEVTAS.forEach(([k,X,c],i)=>drawFigure(L,t,X,'D',i,k,c));
+  ropes(L,t);fists(L,t);vasukiHead(L,t);
+  const near=layer(stage,1.35,cam);ocean(near,t,1.35,GROUND+170,['#1E5E7C','#164a66'],9,55,26);
+  // dust + finish
+  for(let i=0;i<90;i++){const x=(rnd(i)*VW+t*14*(1+rnd(i+3)))%VW,y=(rnd(i+20)*VH+Math.sin(t+i)*20);el(stage,'circle',{cx:x,cy:y,r:1+rnd(i+5)*2.2,fill:'#ffe2a8',opacity:.15+rnd(i+8)*.3});}
+  el(stage,'rect',{width:VW,height:VH,fill:'url(#vig)'});el(stage,'rect',{width:VW,height:VH,filter:'url(#paper)',opacity:.3});
+  titles(stage,t);captions(stage,t);
+  // dip at cuts
+  let dip=0;for(const s of SHOTS){if(s.a>0){const d=Math.abs(t-s.a);if(d<.12)dip=Math.max(dip,1-d/.12);}}if(t<.3)dip=1-t/.3;if(t>29.6)dip=(t-29.6)/.4;
+  if(dip>0)el(stage,'rect',{width:VW,height:VH,fill:'#000',opacity:Math.min(1,dip)});
+};
+window.READY=true;
+</script></body></html>
