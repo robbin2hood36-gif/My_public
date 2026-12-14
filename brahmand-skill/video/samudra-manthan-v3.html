@@ -83,15 +83,32 @@ function vHood(p,x,y,s,t,o={}){const br=1+.03*Math.sin(t*2.2),hiss=o.hiss||0;con
   P(g,D('M0 -70 C28 -70 34 0 32 50 C30 105 16 140 0 152 C-16 140 -30 105 -32 50 C-34 0 -28 -70 0 -70Z'),'#d6c494',{st:'#7a6a40'});
   for(let i=0;i<6;i++)S(g,`M${-28+i} ${-30+i*30} Q0 ${-21+i*30} ${28-i} ${-30+i*30}`,'#7a6a3a',3);
   gem(g,0,-46,9,'#C8102E');
-  const hg=grp(g,'translate(0 -150) scale(1.4) translate(0 150)');{const g=hg;
-  P(g,D('M-50 -150 Q-52 -206 0 -210 Q52 -206 50 -150 Q40 -118 0 -112 Q-40 -118 -50 -150Z'),'#2b6e62',{st:'#e2d3a6',inset:5});
-  for(const sx of[-1,1]){el(g,'circle',{cx:sx*22,cy:-170,r:15,fill:'#ff7a1a',opacity:.55,filter:'url(#blur4)'});el(g,'ellipse',{cx:sx*22,cy:-170,rx:10,ry:8,fill:'#ffc23a',stroke:'#07110e','stroke-width':2.5});el(g,'ellipse',{cx:sx*22,cy:-170,rx:2.4,ry:7,fill:'#07110e'});S(g,`M${sx*8} -184 L${sx*36} -178`,'#07110e',4);}
-  el(g,'circle',{cx:-6,cy:-140,r:2.4,fill:'#07110e'});el(g,'circle',{cx:6,cy:-140,r:2.4,fill:'#07110e'});
-  if(hiss>.2){el(g,'path',{d:`M-26 -124 Q0 ${-124+30*hiss} 26 -124 Q0 -116 -26 -124Z`,fill:'#3a0a10'});for(const sx of[-1,1])el(g,'path',{d:`M${sx*16} -124 l${-sx*3} ${14*hiss} l${-sx*4} ${-14*hiss}Z`,fill:'#fff6e6'});}
-  else S(g,'M-24 -124 Q0 -118 24 -124','#07110e',3);
-  const tf=Math.max(0,Math.sin(t*6.5));if(tf>.3)S(g,`M0 -118 L0 ${-118+34*tf} M0 ${-118+34*tf} l-7 ${10*tf} M0 ${-118+34*tf} l7 ${10*tf}`,'#d2283a',3.6);
-  const k=grp(g,'translate(0 -206)');P(k,D('M-40 4 L-46 -36 L-28 -18 L-14 -52 L0 -26 L14 -52 L28 -18 L46 -36 L40 4Z'),'#c8982e',{st:'#5a3a0c',inset:4});
-  gem(k,0,-14,7,'#C8102E');gem(k,-26,-8,4,TEAL);gem(k,26,-8,4,TEAL);}
+  const hg=grp(g,'translate(0 -150) scale(1.4) translate(0 150)');{const g=hg;const h=hiss,ink='#07110e';
+  // regal cobra head, front view: broad crown of the skull tapering to the snout
+  el(g,'ellipse',{cx:0,cy:-160,rx:70,ry:62,fill:'#000',opacity:.35,filter:'url(#blur4)'});
+  if(h>.2){el(g,'path',{d:`M-32 -132 Q0 -112 32 -132 Q24 ${-112+30*h} 0 ${-102+36*h} Q-24 ${-112+30*h} -32 -132Z`,fill:'#1e0408',stroke:ink,'stroke-width':2.5});
+    el(g,'path',{d:`M-18 ${-112+14*h} Q0 ${-104+28*h} 18 ${-112+14*h} Q0 ${-108+20*h} -18 ${-112+14*h}Z`,fill:'#6a1420'});
+    for(const sx of[-1,1])el(g,'path',{d:`M${sx*20} -124 L${sx*16} ${-120+26*h} L${sx*10} -121Z`,fill:'#fff6e6',stroke:ink,'stroke-width':1.4});}
+  P(g,D('M-58 -176 Q-62 -214 0 -220 Q62 -214 58 -176 Q56 -150 38 -128 Q22 -108 0 -104 Q-22 -108 -38 -128 Q-56 -150 -58 -176Z'),'#2b6e62',{st:false});
+  // head shields (scales)
+  P(g,D('M-16 -214 Q0 -219 16 -214 L13 -188 Q0 -184 -13 -188Z'),'#3f8f80',{st:false,sh:false});
+  for(const sx of[-1,1]){P(g,D(`M${sx*18} -213 Q${sx*40} -208 ${sx*50} -192 L${sx*36} -186 L${sx*15} -188Z`),'#357f71',{st:false,sh:false});
+    P(g,D(`M${sx*14} -184 L${sx*32} -183 L${sx*24} -164 L${sx*10} -160Z`),'#357f71',{st:false,sh:false});}
+  // eyes: slanted almond, amber, slit pupil, heavy brow plate
+  for(const sx of[-1,1]){el(g,'ellipse',{cx:sx*30,cy:-170,rx:20,ry:13,fill:'#ff8a1a',opacity:.6,filter:'url(#blur4)'});
+    const eye=`M${sx*12} -166 Q${sx*24} -182 ${sx*46} -178 Q${sx*38} -160 ${sx*12} -166Z`;el(g,'path',{d:eye,fill:'#ffbe2a',stroke:ink,'stroke-width':2.6});
+    el(g,'ellipse',{cx:sx*30,cy:-171,rx:2.6,ry:7.5,fill:ink,transform:`rotate(${sx*8} ${sx*30} ${-171})`});el(g,'circle',{cx:sx*27,cy:-175,r:1.8,fill:'#fff'});
+    el(g,'path',{d:`M${sx*6} -172 Q${sx*26} -196 ${sx*54} -188 L${sx*52} -180 Q${sx*28} -188 ${sx*10} -164Z`,fill:'#163f37',stroke:ink,'stroke-width':2});}
+  // snout: nostrils + mouth line
+  for(const sx of[-1,1])el(g,'ellipse',{cx:sx*8,cy:-118,rx:2.6,ry:4.2,fill:ink,transform:`rotate(${sx*-25} ${sx*8} -118)`});
+  if(h<=.2)S(g,'M-36 -127 Q-20 -110 0 -107 Q20 -110 36 -127','#163f37',2.2,{opacity:.8});
+  S(g,'M-58 -176 Q-62 -214 0 -220 Q62 -214 58 -176 Q56 -150 38 -128 Q22 -108 0 -104 Q-22 -108 -38 -128 Q-56 -150 -58 -176Z',ink,3.4);
+  const tf=Math.max(0,Math.sin(t*6.5));if(tf>.3){const ty=h>.2?-102+36*h:-106;S(g,`M0 ${ty} L0 ${ty+30*tf} M0 ${ty+30*tf} l-7 ${11*tf} M0 ${ty+30*tf} l7 ${11*tf}`,'#d2283a',3.6);}
+  // tall crown (mukut)
+  const k=grp(g,'translate(0 -212)');el(k,'ellipse',{cx:0,cy:-40,rx:70,ry:60,fill:'#ffd36b',opacity:.25,filter:'url(#glow)'});
+  P(k,D('M-44 6 L-50 -30 L-32 -18 L-22 -58 L-8 -30 L0 -74 L8 -30 L22 -58 L32 -18 L50 -30 L44 6Z'),'#c8982e',{st:'#5a3a0c',inset:4});
+  P(k,D('M-46 8 L46 8 L44 -6 L-44 -6Z'),'#d8aa3e',{st:false,sh:false});for(let i=-3;i<=3;i++)el(k,'circle',{cx:i*12,cy:1,r:2.6,fill:'#fff3c8'});
+  gem(k,0,-28,7,'#C8102E');gem(k,-22,-18,4,TEAL);gem(k,22,-18,4,TEAL);gem(k,0,-58,3.5,TEAL);}
   return g;}
 
 /* ---------- MANDARACHAL in 3D: rotating cone, helix coils with occlusion ---------- */
