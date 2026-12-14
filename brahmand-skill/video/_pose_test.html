@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@700&display=swap" rel="stylesheet"><style>body{margin:0;background:#000}</style></head><body>
+<script src="../lib.js"></script><script src="../kit.js"></script><script src="../profile.js"></script>
+<script>
+const st=document.createElementNS('http://www.w3.org/2000/svg','svg');st.setAttribute('width',1920);st.setAttribute('height',1080);st.setAttribute('viewBox','0 0 1920 1080');document.body.appendChild(st);
+sky(st,1920,1080,'#1a1440','#c86a4a');
+const ASURA={skin:'#6a3a8a',cloth:'#3a1a2a',border:'#B8892A',wide:1.15,belly:true,sash:'#7a1a2a',beadC:['#EFE6D2','#2a1a10'],head:{skin:'#6a3a8a',hair:'wild',hairC:'#140a14',eye:'glow',brow:'thick',mouth:'grit',stache:'#140a14',beard:'#140a14',tusk:true,tilak:'a',crown:'asura',crownO:{c:'#B8892A'}}};
+const INDRA={skin:'#E8B888',cloth:'#F2C230',border:RED,head:{skin:'#E8B888',hair:'long',eye:'angry',brow:'angry',mouth:'grit',stache:'#1c120c',tilak:'r',crown:'kireet'}};
+function put(x,y,s,mir,F,t){const g=grp(st,`translate(${x} ${y}) scale(${mir?-s:s} ${s})`,{filter:'url(#rim)'});const pull=Math.sin(t);
+  const hip=[-20*pull-10,-250+6*Math.abs(pull)];const r=pFig(g,F,{hip,lean:-16-6*pull,feet:[[110,0],[-120,0]],hands:[[150+hip[0]+30,-250],[90+hip[0]+30,-262]],headTilt:4});
+  el(g,'path',{d:'M-300 -262 L500 -238',stroke:'#2E8C6E','stroke-width':34,fill:'none','stroke-linecap':'round',filter:'url(#felt)'});r.fist(g);}
+put(520,900,1.4,false,ASURA,0);put(1400,900,1.4,true,INDRA,1.2);
+curlWave(st,300,1000,1.2);curlWave(st,700,1010,1.1,'#164a66');curlWave(st,1300,1000,1.2);
+window.DONE=true;
+</script></body></html>
