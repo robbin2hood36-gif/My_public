@@ -25,3 +25,12 @@ Design, craft and background follow the felt cut-out style. Animation and the 3D
 1. Copy any `sheet-*.html`.
 2. Change the head config: skin, eyes, mouth, tilak, back/front/crown.
 3. Change the items, vahan and scene, then render (Playwright, 2400px wide, wait for `window.DONE`).
+
+## Video format (approved: dark 3D diorama + leather kathputli)
+- Reference film: `video/out/samudra-manthan-v3-30s.mp4`. Its source is `video/samudra-manthan-v3.html` + `video/samudra-manthan-v3.cues.json`.
+- Engine: `video/engine.js`: camera layers, night world, Vasuki body and hood, 3D mountain and helix, figures, captions, `film()`.
+- New story: copy `video/story-template.html` + `video/story-template.cues.json`, then run:
+  `cd video && ./build.sh <story>.html <story>.cues.json out/<story>-30s.mp4 30`
+- Sound: `video/audio_kit.py` (cue types are listed in its docstring).
+- Claude Code skill: `.claude/skills/bramhand-katha-video/`. Just ask "<story> ki video banao".
+- Older drafts: `samudra-manthan.html` (v1, rejected look) and `samudra-manthan-v2.html` (v2). Keep them as history only.
