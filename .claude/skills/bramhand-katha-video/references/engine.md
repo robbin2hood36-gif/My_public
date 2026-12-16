@@ -74,11 +74,11 @@ Globals: `VW=1920`, `VH=1080`, `stage` (svg), `DEFS`, `ease`, `lerp`, `seg(t,a,b
 - `python3 audio_kit.py <cues.json> <out.wav>` makes the soundtrack only (cue types are in the docstring).
 
 ## Multi-headed naag fan: `nagaFan` (kit.js)
-- `nagaFan(g, {n=5, L=250, spread=58, w=46, t, col, col2, belly, tongue})` draws Sheshnag, Kaliya, Vasuki-with-many-heads, or any multi-phan naag.
+- `nagaFan(g, {n=5, L=250, spread=58, w=46, t, col, col2, belly, tongue})` draws Sheshnag, Kaliya, Shiv ji ka Vasuki (5 phan), or any multi-phan naag.
   - It is a fan of overlapping teardrop hoods from one neck, like a scallop shell or palm leaf. Every lobe is neck + hood + head.
   - Each lobe has a cream belly band with stripes, light-hole scale spots in two columns, the head at the tip (slanted amber eyes with slit pupils, brows, nostrils) and a tongue flick on the centre head. There is no mani and no crown.
   - Lobes sway with `t` and the hood breathes.
 - The origin is the fan base and it points up. Use `grp(p, 'translate(x y) rotate(r) scale(s)')`. Draw the neck first, e.g. `vbody(g, 'M0 260 Q-40 150 0 0', 46, t*40)`, then `nagaFan(g, {...})`.
 - `JIV.sheshnag(g, {heads: 5|7, t, col})` (3 coils + body + `nagaFan`) uses it too. The old version with round heads on stalks is replaced.
 - Approved look: lobes overlap, outer lobes are a little shorter, heads are part of the lobe tips (never separate round faces), no smiles, no mani or mukut on the naag, and medium lobe width (`w` 42–48, neither fat nor thin).
-- **Shiv ji ke gale ka Vasuki stays exactly as before**: `vasukiBack`/`vasukiFront` (kit.js) on sheets and `naagHood` inside `shivFig` (engine.js) in films. Never swap it for `nagaFan`. `nagaFan` is only for multi-headed naag (Sheshnag, Kaliya).
+- **Shiv ji ka Vasuki (user rule, Dec 2026)** uses the same fan: `vasukiBack` (kit.js, sheets) puts a 5-phan `nagaFan` (scale .36) on the body behind the head, and `shivFig` (engine.js, films) calls `naagFanHood(g,x,y,s,t)`, a 5-phan `nagaFan` with its own sway. The neck coil in front (`vasukiFront`, neckFront) is unchanged. The old single-head `cobra()` / `naagHood()` are kept only for backward use. Do not use them for Shiv.

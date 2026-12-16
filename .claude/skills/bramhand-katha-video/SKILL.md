@@ -58,7 +58,7 @@ Read the reference files only as you need them:
    - Reply in Hinglish: what is in the video, shot by shot, in short. Say honestly what is not there yet (e.g. "voiceover nahi hai").
 
 ## Hard rules
-- Shiv ji ke gale ka Vasuki naag kabhi mat badlo (`vasukiBack`/`vasukiFront`, `naagHood` in `shivFig`). `nagaFan` sirf Sheshnag/Kaliya jaise kai phan wale naag ke liye hai, bina mani aur mukut ke.
+- Shiv ji ke gale mein Vasuki ka phan = wahi naya 5-phan naag fan (`nagaFan`, bina mani/mukut): sheets par `vasukiBack`, film mein `shivFig` (andar `naagFanHood`). Gale ki kundli (`vasukiFront` / neckFront) waisi hi rahegi. Sheshnag (`JIV.sheshnag`) aur Kaliya bhi isi fan se. Kisi naag par mani ya mukut nahi.
 - **Original art only.** Never copy frames, characters, titles or layouts from other channels (Maya Effects, Almost Relevant, etc.). Take the craft and genre, not their assets. Do not reuse their video titles.
 - Keep the approved look: dark night, leather craft, and the 3D depth layers. The v1 look (frontal felt figures, flat wide shots) was **rejected**: do not go back to it.
 - Vasuki / naag faces use `vHood()`: a regal cobra head with slit amber eyes, a heavy brow and a crown. No cartoon grin and no "face" pattern on the hood.
