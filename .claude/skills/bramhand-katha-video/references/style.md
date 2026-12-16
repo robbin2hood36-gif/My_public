@@ -39,3 +39,7 @@ The look mixes **design and craft from cut-out puppet art** with **animation and
 3. "Naag dekhiye kaise hai": Vasuki gets a scaled plate body (cream plates, teal diamonds, dark dots), a big scale-row hood and a crown.
 4. "Vasuki ji ka face sahi kijiye": a regal cobra head that is broad at the top and tapers to the snout, with head shields, slanted amber eyes with slit pupils, heavy brow plates, nostrils and no smile line, plus a tall crown.
 5. The character-sheet grain was softened earlier: keep textures subtle.
+
+
+## Multi-headed naag (Sheshnag / Kaliya)
+Use `nagaFan` (see engine.md): overlapping teardrop hoods fanned like a shell, a head at each tip with slanted amber slit eyes, a cream striped belly band, light-hole spots, no mani or mukut, and medium hood width. This is the user's approved reference look (Dec 2026). Do not draw round faces on stalks.

@@ -108,6 +108,37 @@ function fig2(g,o){
 
 /* ---------- creatures ---------- */
 function eyeAt(g,x,y,s,type,m,o={}){eye(grp(g,`translate(${x} ${y}) scale(${s})`),0,0,type,m,o);}
+/* ---------- NAGA FAN: multi-headed cobra hood (Sheshnag / Vasuki / Kaliya) ----------
+   Overlapping teardrop hoods radiating from one neck, like a scallop / palm fan. Every lobe is neck + hood + head:
+   cream belly band with stripes, light-hole scale spots, snout at the tip, slanted amber eyes with slit pupils,
+   heavy brow plates. Centre head carries the mani (gem) and optional crown. Origin = fan base, pointing up.
+   o: {n=5, L=250 (lobe length), spread=58 (deg to outer lobe), w=52 (lobe half-width), t (time, sway), col, col2, belly, crown, tongue} */
+function nagaFan(g,o={}){const n=o.n||5,L=o.L||250,sp=o.spread??58,W=o.w||46,t=o.t||0,col=o.col||'#2f7f6c',col2=o.col2||LT(col,.14),bel=o.belly||'#e2d3a6',ink='#07110e';
+  const br=1+.025*Math.sin(t*2.2);const mid=(n-1)/2;
+  const order=[...Array(n).keys()].sort((a,b)=>Math.abs(b-mid)-Math.abs(a-mid));
+  for(const i of order){const u=n>1?(i-mid)/mid:0;const a=u*sp*br+Math.sin(t*1.4+i*.9)*2.2;const Li=L*(1-.13*u*u);
+    const lg=grp(g,`rotate(${a})`);const Wd=W;
+    const lobe=`M${-Wd*.24} 0 C${-Wd*.55} ${-Li*.3} ${-Wd} ${-Li*.55} ${-Wd*.95} ${-Li*.8} Q${-Wd*.86} ${-Li*1.01} 0 ${-Li*1.03} Q${Wd*.86} ${-Li*1.01} ${Wd*.95} ${-Li*.8} C${Wd} ${-Li*.55} ${Wd*.55} ${-Li*.3} ${Wd*.24} 0Z`;
+    el(lg,'path',{d:lobe,fill:'#000',opacity:.35,transform:'translate(5 8)',filter:'url(#blur3)'});
+    P(lg,D(lobe),col,{st:false,sh:false});
+    // belly band + stripes
+    const bw=Wd*.34;P(lg,D(`M0 ${-Li*.1} C${-bw} ${-Li*.25} ${-bw*1.15} ${-Li*.55} 0 ${-Li*.76} C${bw*1.15} ${-Li*.55} ${bw} ${-Li*.25} 0 ${-Li*.1}Z`),bel,{st:false,sh:false});
+    for(let k=1;k<8;k++){const y=-Li*(.12+.08*k);const hw=bw*Math.sin(Math.PI*(k/8))*1.05;S(lg,`M${-hw} ${y} Q0 ${y+4} ${hw} ${y}`,DK(bel,.42),2.2);}
+    // scale spots (light-holes) in two columns each side
+    for(const sx of[-1,1])for(let k=0;k<6;k++){const f=.26+.085*k;const prof=.24+.76*Math.sin(Math.min(1,f/.7)*Math.PI/2);
+      for(const c of[.52,.76]){const x=sx*Wd*prof*c;if(Math.abs(x)<bw*.9)continue;el(lg,'circle',{cx:x,cy:-Li*f,r:Wd*.06+1,fill:'#f2e6c0',stroke:ink,'stroke-width':1.1});}}
+    // head at the tip
+    const hy=-Li*.9;P(lg,D(`M${-Wd*.72} ${hy+Li*.07} Q${-Wd*.8} ${-Li*1.0} 0 ${-Li*1.02} Q${Wd*.8} ${-Li*1.0} ${Wd*.72} ${hy+Li*.07} Q0 ${hy+Li*.1} ${-Wd*.72} ${hy+Li*.07}Z`),col2,{st:false,sh:false});
+    const es=Wd/52;for(const sx of[-1,1]){const ex=sx*Wd*.42,ey=hy+Li*.015;
+      el(lg,'ellipse',{cx:ex,cy:ey,rx:10*es,ry:7*es,fill:'#ff8a1a',opacity:.55,filter:'url(#blur3)'});
+      el(lg,'path',{d:`M${ex-sx*9*es} ${ey+3*es} Q${ex} ${ey-8*es} ${ex+sx*10*es} ${ey-3*es} Q${ex+sx*2*es} ${ey+6*es} ${ex-sx*9*es} ${ey+3*es}Z`,fill:'#ffbe2a',stroke:ink,'stroke-width':1.8*es});
+      el(lg,'ellipse',{cx:ex,cy:ey-.5*es,rx:1.5*es,ry:4.4*es,fill:ink});
+      S(lg,`M${ex-sx*11*es} ${ey-3*es} Q${ex} ${ey-13*es} ${ex+sx*12*es} ${ey-8*es}`,ink,3*es);}
+    for(const sx of[-1,1])el(lg,'ellipse',{cx:sx*4*es,cy:-Li*.995,rx:1.5*es,ry:2.4*es,fill:ink});
+    el(lg,'path',{d:lobe,fill:'none',stroke:ink,'stroke-width':2.6});
+    if(i===Math.round(mid)&&o.tongue!==false){const tf=Math.max(0,Math.sin(t*6.5));if(tf>.3)S(lg,`M0 ${-Li*1.03} L0 ${-Li*1.03-26*tf*es} M0 ${-Li*1.03-26*tf*es} l-6 ${-9*tf*es} M0 ${-Li*1.03-26*tf*es} l6 ${-9*tf*es}`,'#d2283a',3);}}
+  return g;}
+
 const JIV={
  nandi(g){const W='#EDE6D8',L2='#E2D8C6';
   el(g,'path',{d:'M-170 40 Q-236 20 -222 -40',fill:'none',stroke:L2,'stroke-width':12,'stroke-linecap':'round',filter:'url(#felt)'});P(g,E(-222,-54,12,20),'#6a5a4a',{st:false});
@@ -121,17 +152,10 @@ const JIV={
   P(h,E(0,0,54,68),'#F1EBDD');for(const y of[-44,-36,-28])S(h,`M-26 ${y} Q0 ${y-4} 26 ${y}`,'#9aa8b8',3);el(h,'circle',{cx:0,cy:-36,r:4,fill:RED});
   eyeAt(h,-22,-8,.6,'open',true);eyeAt(h,22,-8,.6,'open',false);mouth(h,0,40,'muzzle');
   beads(h,0,40,64,44,20,160,13,6,['#F28C1B','#F5C542']);S(h,'M-50 64 Q0 92 50 64',RED,6);P(h,D('M-12 80 Q0 62 12 80 L16 100 L-16 100Z'),G,{st:'#8a5a12',inset:2});el(h,'circle',{cx:0,cy:102,r:4,fill:'#8a5a12'});},
- sheshnag(g,o={}){const n=o.heads||7,B='#2E6E8C',B2='#3a8aa6',BL='#bfe0c8';
+ sheshnag(g,o={}){const B=o.col||'#2E6E8C',BL='#bfe0c8';
   for(let i=0;i<3;i++){P(g,E(0,170-i*36,200-i*34,42),B,{st:'#bfe8f0'});el(g,'ellipse',{cx:0,cy:174-i*36,rx:120-i*30,ry:14,fill:'#1a4a5e',opacity:.6});}
   P(g,D('M-40 120 Q-56 20 -30 -60 L30 -60 Q56 20 40 120Z'),B);P(g,D('M-14 110 Q-24 10 -8 -56 L8 -56 Q24 10 14 110Z'),BL,{st:false});for(let y=-40;y<110;y+=16)S(g,`M-12 ${y} L12 ${y}`,'#7aa898',1.5);
-  const pos=[];for(let i=0;i<n;i++){const a=-66+132*i/(n-1),r=o.r||230;pos.push([a,r*Math.sin(a*Math.PI/180),-60-r*Math.cos(a*Math.PI/180)*.92]);}
-  // hood web behind necks
-  el(g,'path',{d:'M0 -60 '+pos.map(([a,x,y])=>`L${x} ${y}`).join(' ')+'Z',fill:'#1f4f66',opacity:.9,filter:'url(#felt)'});
-  for(const [a,x,y] of pos){el(g,'path',{d:`M0 -40 Q${x*.3} ${y*.5} ${x} ${y}`,fill:'none',stroke:B,'stroke-width':34,'stroke-linecap':'round',filter:'url(#felt)'});el(g,'path',{d:`M0 -40 Q${x*.3} ${y*.5} ${x} ${y}`,fill:'none',stroke:BL,'stroke-width':10,'stroke-linecap':'round',opacity:.8});}
-  pos.forEach(([a,x,y],i)=>{const h=grp(g,`translate(${x} ${y}) rotate(${a*.7}) scale(1.35)`);
-   P(h,D('M0 -38 Q40 -30 42 6 Q38 34 0 42 Q-38 34 -42 6 Q-40 -30 0 -38Z'),B2,{st:'#d8f4ff'});P(h,E(0,12,14,24),BL,{st:false});for(const s of[-1,1])P(h,D(`M${s*14} 22 q${s*12} -8 ${s*20} 6`),'#2E6E8C',{st:false,sh:false});
-   for(const s of[-1,1]){el(h,'ellipse',{cx:s*10,cy:-18,rx:5,ry:6,fill:'#F5C542',stroke:INK,'stroke-width':1.6});el(h,'ellipse',{cx:s*10,cy:-18,rx:1.5,ry:4.4,fill:INK});}
-   S(h,'M-12 -4 Q0 4 12 -4',INK,1.8);S(h,'M0 40 L0 52 M0 52 l-5 6 M0 52 l5 6',RED,1.8);if(i===(n-1)/2)gem(h,0,-44,7,RED);});},
+  nagaFan(grp(g,'translate(0 -40)'),{n:o.heads||7,L:o.r?o.r*1.15:262,spread:62,w:o.heads===5?48:42,t:o.t||0,col:B,col2:'#3a8aa6'});},
  garuda(g){fig2(g,{skin:'#D9862A',cloth:'#B8312F',sash:'#2f7a4f',border:G,behind:wings,headFn:gg=>head(gg,0,-366,.6,{skin:'#D9642A',eyes:'open',brows:'thick',mouth:'beak',mouthY:30,nose:false,blush:0,ear:'kundal',faceFn:hh=>{P(hh,E(0,0,92,104),'#D9642A');P(hh,E(0,-4,72,66),'#F2C96B',{st:false});},
    back:hh=>{for(const [a,c] of[[-50,'#2f8f5b'],[-25,RED],[0,'#2f8f5b'],[25,RED],[50,'#2f8f5b']])P(hh,E(0,-120,16,52),c,{tf:`rotate(${a} 0 -40)`,st:'#ffe2b0'});},crown:hh=>kireet2(hh,{s:.75,ty:-8})}),
    arms:[{x:-70,y:-250,a1:20,a2:-120,back:true},{x:70,y:-250,a1:-20,a2:120}]});},
