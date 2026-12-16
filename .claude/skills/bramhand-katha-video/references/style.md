@@ -43,3 +43,5 @@ The look mixes **design and craft from cut-out puppet art** with **animation and
 
 ## Multi-headed naag (Sheshnag / Kaliya)
 Use `nagaFan` (see engine.md): overlapping teardrop hoods fanned like a shell, a head at each tip with slanted amber slit eyes, a cream striped belly band, light-hole spots, no mani or mukut, and medium hood width. This is the user's approved reference look (Dec 2026). Do not draw round faces on stalks.
+
+**Rule (user, Dec 2026):** Shiv ji ke gale ka Vasuki naag hamesha pehle wala hi rahega (`vasukiBack`/`vasukiFront`, `naagHood` in `shivFig`). Naya `nagaFan` sirf kai phan wale naag (Sheshnag, Kaliya) ke liye hai. Kisi naag par mani ya mukut nahi lagana hai.
