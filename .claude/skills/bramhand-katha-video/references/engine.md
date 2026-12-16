@@ -81,3 +81,4 @@ Globals: `VW=1920`, `VH=1080`, `stage` (svg), `DEFS`, `ease`, `lerp`, `seg(t,a,b
 - The origin is the fan base and it points up. Use `grp(p, 'translate(x y) rotate(r) scale(s)')`. Draw the neck first, e.g. `vbody(g, 'M0 260 Q-40 150 0 0', 46, t*40)`, then `nagaFan(g, {...})`.
 - `JIV.sheshnag(g, {heads: 5|7, t, col})` (3 coils + body + `nagaFan`) uses it too. The old version with round heads on stalks is replaced.
 - Approved look: lobes overlap, outer lobes are a little shorter, heads are part of the lobe tips (never separate round faces), no smiles, no mani or mukut on the naag, and medium lobe width (`w` 42–48, neither fat nor thin).
+- **Shiv ji ke gale ka Vasuki stays exactly as before**: `vasukiBack`/`vasukiFront` (kit.js) on sheets and `naagHood` inside `shivFig` (engine.js) in films. Never swap it for `nagaFan`. `nagaFan` is only for multi-headed naag (Sheshnag, Kaliya).

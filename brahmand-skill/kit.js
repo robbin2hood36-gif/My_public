@@ -111,7 +111,7 @@ function eyeAt(g,x,y,s,type,m,o={}){eye(grp(g,`translate(${x} ${y}) scale(${s})`
 /* ---------- NAGA FAN: multi-headed cobra hood (Sheshnag / Vasuki / Kaliya) ----------
    Overlapping teardrop hoods radiating from one neck, like a scallop / palm fan. Every lobe is neck + hood + head:
    cream belly band with stripes, light-hole scale spots, snout at the tip, slanted amber eyes with slit pupils,
-   heavy brow plates. Centre head carries the mani (gem) and optional crown. Origin = fan base, pointing up.
+   thin brows. No mani, no crown (user rule). Origin = fan base, pointing up.
    o: {n=5, L=250 (lobe length), spread=58 (deg to outer lobe), w=52 (lobe half-width), t (time, sway), col, col2, belly, crown, tongue} */
 function nagaFan(g,o={}){const n=o.n||5,L=o.L||250,sp=o.spread??58,W=o.w||46,t=o.t||0,col=o.col||'#2f7f6c',col2=o.col2||LT(col,.14),bel=o.belly||'#e2d3a6',ink='#07110e';
   const br=1+.025*Math.sin(t*2.2);const mid=(n-1)/2;
