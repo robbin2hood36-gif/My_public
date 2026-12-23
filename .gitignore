@@ -1,1 +1,4 @@
 dist/
+aitrends-2d-studio/node_modules/
+aitrends-2d-studio/projects/*/build/
+aitrends-2d-studio/examples/*/build/
