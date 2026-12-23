@@ -1,0 +1,13 @@
+{
+ "title": "Shant Paani Gehra Hota Hai",
+ "duration": 10.5,
+ "shots": [
+  {"id": "s001", "start": 0.0, "end": 1.8, "line": "जो पानी शांत बहता है,", "scene": "Establishing wide: mirror-still lake at dusk, sun path on the water, the quiet one (blue tee) alone on a stool at the end of the pier, slow push", "set": "lake", "bars": "wide", "in": {"type": "fade", "dur": 0.4}, "sfx": [], "amb": {"name": "wind", "gain": -28}, "notes": ""},
+  {"id": "s002", "start": 1.8, "end": 3.35, "line": "वह गहरा होता है।", "scene": "Camera sinks below the calm surface: deep water going dark, god rays, fish silhouettes, rising bubbles, a gold depth line dropping down", "set": "lake", "bars": "scope", "in": {"type": "dip", "dur": 0.3}, "sfx": [{"at": 0.05, "name": "whoosh", "gain": -12}, {"at": 0.5, "name": "shimmer", "gain": -16}], "amb": {"name": "hum", "gain": -26}, "notes": ""},
+  {"id": "s003", "start": 3.35, "end": 5.25, "line": "जो इनसान कम बोलता है,", "scene": "Medium two-shot on the pier: the noisy one (red hoodie, yellow cap) talks non-stop with sound rings, the quiet one sits and listens with a small smile", "set": "lake", "bars": "wide", "in": {"type": "cut"}, "sfx": [], "amb": {"name": "murmur", "gain": -24}, "notes": ""},
+  {"id": "s004", "start": 5.25, "end": 7.05, "line": "वह ज़्यादा समझता है।", "scene": "Giant face of the quiet one, thinking, then a knowing smile with a gold sparkle on 'samajhta'", "set": "lake", "bars": "wide", "in": {"type": "cut"}, "sfx": [{"at": 0.6, "name": "ding", "gain": -14}], "amb": {"name": "wind", "gain": -28}, "notes": ""},
+  {"id": "s005", "start": 7.05, "end": 8.05, "line": "शोर मत करो...", "scene": "Freeze: the talker stops mid-gesture, cool tint, droplets hang, his noise rings fade to silence; the quiet one blurred in the foreground", "set": "lake", "bars": "scope", "in": {"type": "flash", "dur": 0.25}, "sfx": [{"at": 0.0, "name": "freeze", "gain": -8}], "notes": ""},
+  {"id": "s006", "start": 8.05, "end": 10.5, "line": "अपने काम को बोलने दो।", "scene": "Night: the quiet one works on a tablet under a pier lamp; across the lake the city skyline lights up window by window, slow pull-out, a gold sparkle", "set": "lake", "bars": "wide", "in": {"type": "dip", "dur": 0.3}, "sfx": [{"at": 0.4, "name": "riser", "gain": -14}, {"at": 1.5, "name": "shimmer", "gain": -10}], "amb": {"name": "city", "gain": -28}, "notes": ""}
+ ],
+ "music": [{"start": 0, "end": 10.5, "mood": "calm", "intensity": 0.35}]
+}
