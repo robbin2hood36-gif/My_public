@@ -5,3 +5,7 @@ aitrends-2d-studio/examples/*/build/
 __pycache__/
 # Local secrets written by `elevenlabs onboard`
 /.env
+# Unpublished video and clean voice clips: this repo is public
+/ek-baar-aur/voice/
+/ek-baar-aur/*.mp4
+/ek-baar-aur/*.zip
