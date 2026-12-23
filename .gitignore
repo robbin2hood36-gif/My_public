@@ -3,3 +3,5 @@ aitrends-2d-studio/node_modules/
 aitrends-2d-studio/projects/*/build/
 aitrends-2d-studio/examples/*/build/
 __pycache__/
+# Local secrets written by `elevenlabs onboard`
+/.env
