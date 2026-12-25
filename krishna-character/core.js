@@ -36,7 +36,7 @@ let PX=1; // pixels per unit of the sprite being painted (blur is measured in pi
 const wob=(P,a,s)=>P.map((p,i)=>[p[0]+a*Math.sin(i*.11+s)+a*.5*Math.sin(i*.31+s*2),p[1]+a*Math.cos(i*.13+s*1.7)]);
 // ---- CRAFT look: the same shapes and colours, but shaded by hand: pencil hatching in the shadows, rough pencil edge, paper under the paint
 let HA=1; // amount of hatching (small on the face)
-let CRAFT=location.hash.includes('smooth')?0:1;
+let CRAFT=location.hash.includes('craft')?1:0; // off: the user chose the smooth painted look
 const DARK={},isDark=c=>DARK[c]??(DARK[c]=c[0]==='#'&&c.length===7&&(parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11)<92);
 // pencil hatching tile, 220 units, seamless
 const HTC={};function hatchOf(col,a=.1){const key=col+a;if(!HTC[key]){const n=220,R=2;HTC[key]=on(mk(n*R,n*R),()=>{g.scale(R,R);g.lineCap='round';for(let i=0;i<118;i++){const x=rnd(i*3+1)*n,y=rnd(i*5+2)*n,L=30+62*rnd(i*7+3),w=1.5+1.9*rnd(i*11+4),b=a+(rnd(i*13)-.5)*.1;for(const X of[-n,0,n])for(const Y of[-n,0,n]){g.globalAlpha=.55+.45*rnd(i*17);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x+X,y+Y);g.quadraticCurveTo(x+X+Math.sin(b)*L*.5+3*(rnd(i)-.5),y+Y+L*.5,x+X+Math.sin(b)*L,y+Y+Math.cos(b)*L);g.stroke()}}})}

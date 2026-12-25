@@ -1,13 +1,13 @@
 ---
 name: krishna-character
-description: "Animate the user's own Shri Krishna character (mor-pankh, pitambar, vaijayanti garland, flute on the Yamuna bank, or lotus kavach for battle; lean muscular manga-hero body, hand-made pencil craft look on paper, manga panels) in vertical 1080x1920 shorts. Use when the user asks for a video, scene, pose, expression, thumbnail or picture with 'mera Krishna', 'Krishna character', 'kamal kavach wala', 'Yamuna wala Krishna', 'bansuri', 'manga page', or says 'isi character se video'."
+description: "Animate the user's own Shri Krishna character (mor-pankh, pitambar, vaijayanti garland, flute on the Yamuna bank, or lotus kavach for battle; lean muscular manga-hero body, smooth anime-mythic painted look, manga panels) in vertical 1080x1920 shorts. Use when the user asks for a video, scene, pose, expression, thumbnail or picture with 'mera Krishna', 'Krishna character', 'kamal kavach wala', 'Yamuna wala Krishna', 'bansuri', 'manga page', or says 'isi character se video'."
 ---
 # Krishna character
 
 Reply in Hinglish. The design is locked: look at `krishna-sheet-vraj.png` (main look) and `krishna-sheet.png` (battle look) first. Change shapes, colours or ornaments in `krishna.js` only when the user asks. This is an original design; never copy another creator's frames, names or watermark. Keep it respectful: no gore, no mocking faces.
 
-## Craft look (the user's chosen look)
-Hand-made: pencil hatching in the shadows, rough pencil outline, paper tooth under the paint. It is on by default (`CRAFT` in `core.js`); add `smooth` to the page hash to switch it off. Body, face and colours stay the same in both. `HA` sets how strong the hatching is; keep it near .14 on the face, otherwise the chin looks bearded. Use `lit()` for every character drawing, it lays the paper on.
+## Look: smooth painted (the user's final choice)
+Soft painted shading, clean outline, as in `krishna-sheet-vraj.png`. A pencil and paper version was tried and the user rejected it: do not use it. It is switched off (`CRAFT` in `core.js`, only on with `craft` in the page hash).
 
 ## Easy story kit: `kahani.js`
 Use this first for a new story. The style is: few shots of 2 to 4 seconds, one slow zoom each, breathing, a head tilt, a change of expression, one clear prop, a chalk sign for a thought.
