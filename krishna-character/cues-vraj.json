@@ -1,0 +1,131 @@
+{
+"duration": 24,
+"cues": [
+{
+"type": "real",
+"kind": "tanpura",
+"a": 0,
+"g": 0.8,
+"b": 24
+},
+{
+"type": "real",
+"kind": "bansuri",
+"a": 0.9,
+"g": 1.15,
+"b": 7.1
+},
+{
+"type": "real",
+"kind": "bansuri_low",
+"a": 7.4,
+"g": 0.9,
+"b": 12.2
+},
+{
+"type": "real",
+"kind": "bansuri",
+"a": 13.8,
+"g": 1.1,
+"b": 19.2
+},
+{
+"type": "real",
+"kind": "bansuri",
+"a": 19.6,
+"g": 1.05,
+"b": 23.4
+},
+{
+"type": "real",
+"kind": "sitar",
+"a": 19.4,
+"g": 0.5,
+"b": 23
+},
+{
+"type": "real",
+"kind": "swish",
+"a": 0.55,
+"g": 0.5
+},
+{
+"type": "real",
+"kind": "swish",
+"a": 7.25,
+"g": 0.55
+},
+{
+"type": "real",
+"kind": "swish",
+"a": 7.67,
+"g": 0.55
+},
+{
+"type": "real",
+"kind": "swish",
+"a": 8.09,
+"g": 0.55
+},
+{
+"type": "real",
+"kind": "swish",
+"a": 8.51,
+"g": 0.55
+},
+{
+"type": "real",
+"kind": "swish",
+"a": 8.93,
+"g": 0.55
+},
+{
+"type": "real",
+"kind": "whoosh",
+"a": 12.2,
+"g": 0.6
+},
+{
+"type": "real",
+"kind": "bell",
+"a": 13.6,
+"g": 0.5
+},
+{
+"type": "real",
+"kind": "ghungroo",
+"a": 16.8,
+"g": 0.4
+},
+{
+"type": "real",
+"kind": "bell",
+"a": 22.3,
+"g": 0.55
+},
+{
+"type": "real",
+"kind": "clack",
+"a": 21.9,
+"g": 0.4
+},
+{
+"type": "water",
+"a": 0,
+"b": 24,
+"g": 0.45
+},
+{
+"type": "birds",
+"a": 0,
+"b": 7,
+"g": 0.3
+},
+{
+"type": "birds",
+"a": 19.4,
+"b": 24,
+"g": 0.3
+}
+]
+}
