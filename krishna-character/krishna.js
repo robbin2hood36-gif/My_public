@@ -82,7 +82,8 @@ function drawFace(o){ // live: eyes, brows, mouth, tilak
   g.save();g.shadowColor='#FFC24A';g.shadowBlur=(16+16*(o.glow||0))*gl*(o.z||1);ink(U,1,7.5,'#FFF1BE',.25);poly(petal(0,-254,Math.PI/2,30,13),'#FFE08A');g.shadowBlur=0;g.restore();poly(petal(0,-318,Math.PI/2,42,11),'#D8342C');
   g.restore();g.restore()}
 // ===== HAIR =====
-const lockP=(P,t,ph,amt=1)=>{const n=P.length;return P.map((p,i)=>{const u=i/(n-1),q=u*u*amt;return[p[0]+q*(26*Math.sin(t*1.7-u*2.6+ph)+12*Math.sin(t*3.1-u*4+ph*2)),p[1]+q*7*Math.sin(t*2.1+ph)]})};
+let LAG=[0,0]; // follow-through: how far hair, cloth and garland trail behind the body, in units
+const lockP=(P,t,ph,amt=1)=>{const n=P.length;return P.map((p,i)=>{const u=i/(n-1),q=u*u*amt;return[p[0]+q*(26*Math.sin(t*1.7-u*2.6+ph)+12*Math.sin(t*3.1-u*4+ph*2))+u*u*LAG[0],p[1]+q*7*Math.sin(t*2.1+ph)+u*u*LAG[1]*.8]})};
 function lock(P,w,t,ph,o={}){const C=S(lockP(P,t,ph,o.amt),false,7),wd=u=>w*Math.pow(Math.sin(Math.PI*(.22+.775*u)),.85)*(1-.2*u),T=tube(C,wd),n=C.length,A=C[0],Z=C[n-1];
   g.save();trace(T);g.clip();g.fillStyle=lg(A[0],A[1],Z[0],Z[1],[0,'#150B13'],[.45,'#2A1820'],[.78,'#5A3428'],[1,'#8E5634']);const[x0,y0,x1,y1]=box(T);g.fillRect(x0,y0,x1-x0,y1-y0);
   const at=(f,a,b)=>{const L=[];for(let i=Math.floor(a*n);i<b*n&&i<n;i++){const p=T[i],q=T[2*n-1-i];if(p&&q)L.push([lerp(p[0],q[0],f),lerp(p[1],q[1],f)])}return L};
@@ -256,7 +257,7 @@ sprite('shin',-130,-80,150,700,()=>{paint(S([[-70,-60],[70,-60],[86,60],[92,180]
   emb(S([[-46,570],[0,590],[48,570]]),10);for(let i=-3;i<=3;i++)pearl(i*14,588-Math.abs(i)*3,6)},1);
 sprite('foot',-120,-60,190,150,()=>{paint(S([[-46,-50],[46,-50],[60,0],[80,56],[98,104],[84,128],[20,136],[-36,134],[-50,104],[-50,40]],true),MT.skin,{k:.8,n:20,w:8});[[92,112,11,11],[72,121,12,12],[49,128,13,13],[24,132,14,14],[-12,133,21,18]].forEach(([x,y,a,b],i)=>{paint(arc(x,y,a,b),MT.skin,{k:.2,n:0,w:5});g.fillStyle='#C98AA0';g.beginPath();g.ellipse(x,y+3,a*.5,b*.42,0,0,TAU);g.fill()})},1);
 // ===== CLOTH, live =====
-function cloth(L,w,t,ph,M,o={}){const C=S(L.map((p,i)=>{const u=i/(L.length-1),q=u*(o.amt||1);return[p[0]+q*(40*Math.sin(t*1.5-u*3+ph)+16*Math.sin(t*2.9-u*5+ph)),p[1]+q*16*Math.sin(t*1.9-u*2+ph)]}),false,10),n=C.length,T=tube(C,u=>w*(o.neck&&u<.16?.12+.88*ss(u/.16):1)*(.62+.62*u+.16*Math.sin(u*8+t*1.4+ph))*(u>.6?Math.pow(1-(u-.6)/.4*.97,.62):1)),[x0,y0,x1,y1]=box(T);
+function cloth(L,w,t,ph,M,o={}){const C=S(L.map((p,i)=>{const u=i/(L.length-1),q=u*(o.amt||1);return[p[0]+q*(40*Math.sin(t*1.5-u*3+ph)+16*Math.sin(t*2.9-u*5+ph))+u*u*LAG[0]*1.5,p[1]+q*16*Math.sin(t*1.9-u*2+ph)+u*u*LAG[1]*1.5]}),false,10),n=C.length,T=tube(C,u=>w*(o.neck&&u<.16?.12+.88*ss(u/.16):1)*(.62+.62*u+.16*Math.sin(u*8+t*1.4+ph))*(u>.6?Math.pow(1-(u-.6)/.4*.97,.62):1)),[x0,y0,x1,y1]=box(T);
   g.save();trace(T);g.clip();g.fillStyle=lg(x0,y0,x1,y1,[0,M.t],[1,M.b]);g.fillRect(x0,y0,x1-x0,y1-y0);
   const along=(f,a,b)=>{const L2=[];for(let i=Math.floor(a*n);i<b*n;i++){const u=i/n,q=cl(f+.07*Math.sin(u*7+t*1.2+f*9)),A=T[i],B=T[2*n-1-i];if(B)L2.push([lerp(A[0],B[0],q),lerp(A[1],B[1],q)])}return L2};
   for(let j=0;j<9;j++){const f=.04+j*.115,a=.35*rnd(j+ph),b=.6+.4*rnd(j*3+ph),L2=along(f,a,b);if(L2.length<4)continue;[.3,.19,.1].forEach(q=>ink(L2,1,w*q,M.s,1,.16));ink(L2.map(p=>[p[0]+w*.075,p[1]]),1,w*.06,M.l,1,.42);ink(L2,1,3,INK,1,.55)}
@@ -329,7 +330,7 @@ function krishna(o){ // o: {t, exp, pose, turn, head, wind, z}
   g.restore();if(!SD&&!BK)up(()=>head(()=>LOCKS_BACK.forEach((L,i)=>lock(L,i?130:270,t,i*1.3,{amt:W}))));
   const leg=(s,f)=>{const q=s>0?p.lR:p.lL;g.save();g.translate(p.hip||0,0);g.scale(s,1);g.translate(96,905);g.rotate(-q[0]);f(q);g.restore()};
   // bent legs: every knee and ankle is a point on the ground plan, so planted feet never slide
-  if(D){const bone=(s,f)=>{const K=s>0?D.kR:D.kL,A=s>0?D.nR:D.nL,H=[(p.hip||0)+s*96,905+dy];f(H,K,A)},mod=(s,H,K,A)=>ss(cl((Math.abs(Math.atan2(s*(K[0]-H[0]),K[1]-H[1])-Math.atan2(s*(A[0]-K[0]),A[1]-K[1]))-.16)*8)),part=(s,a,b,L,x,n,low)=>{g.save();g.translate(a[0],a[1]);g.scale(s,1);g.rotate(-Math.atan2(s*(b[0]-a[0]),b[1]-a[1]));g.scale(1,Math.hypot(b[0]-a[0],b[1]-a[1])/L);g.translate(x,0);if(low){g.beginPath();g.rect(-300,440,600,460);g.clip()}put(n);g.restore()};
+  if(D){const bone=(s,f)=>{const K=s>0?D.kR:D.kL,A=s>0?D.nR:D.nL,H=[(p.hip||0)+s*96,905+dy];f(H,K,A)},mod=(s,H,K,A)=>Math.max(ss(cl((dy-16)/46)),ss(cl((Math.abs(Math.atan2(s*(K[0]-H[0]),K[1]-H[1])-Math.atan2(s*(A[0]-K[0]),A[1]-K[1]))-.16)*8))),part=(s,a,b,L,x,n,low)=>{g.save();g.translate(a[0],a[1]);g.scale(s,1);g.rotate(-Math.atan2(s*(b[0]-a[0]),b[1]-a[1]));g.scale(1,Math.hypot(b[0]-a[0],b[1]-a[1])/L);g.translate(x,0);if(low){g.beginPath();g.rect(-300,440,600,460);g.clip()}put(n);g.restore()};
     [1,-1].forEach(s=>bone(s,(H,K,A)=>{g.save();g.translate(A[0],A[1]);g.scale(s,s>0?D.ft:1);put(BK?'v_footB':'foot');g.restore();part(s,K,A,606,0,N('shin'),V&&mod(s,H,K,A)>=1)}));[1,-1].forEach(s=>bone(s,(H,K,A)=>{const v=mod(s,H,K,A);if(v<1)part(s,H,K,680,-8,N('thigh'));if(v>0&&V)taang(s,H,K,A,v)}))}else{
   two(s=>leg(s,q=>{g.translate(12,680);g.rotate(q[1]);g.save();g.translate(0,606);g.rotate((q[0]-q[1])*.8);put(BK?'v_footB':'foot');g.restore();put(N('shin'))}));
   // thigh cloth again over the greaves, then the front pleats

@@ -30,18 +30,25 @@ The user wants a lift to feel real, like the cartoons of their childhood: never 
 7. `dharan` arm straight, the thing rests on the little finger; people run under it (`gwala`, `gau`)
 8. one moving shot: the camera swings a little and comes close; he lowers his eyes to the audience, smiles; closing words
 
-**Final choice of the user:** the whole lift is seen from the front, body and head straight, no turning of head or body. While lifting he must not stare at the camera: use `nazar` in `drishya` (1 = eyes and chin up to the hill, -1 = down to his hand, 0 = to the audience). `nazar` becomes 0 only after the hill is up and the camera has come close. A version seen from behind exists in `film-peeth.js` (`#peeth`), the user did not choose it: use it only when asked.
+**Final choice of the user:** the whole lift is seen from the front, body and head straight, no turning of head or body. While lifting he must not stare at the camera: use `nazar` in `drishya` (1 = eyes up to the hill, -1 = down to his hand, 0 = to the audience). It moves only the eyes. Never stretch, squash or bend the face to make him look up (`tilt`, `yaw` between 0 and 1): the user saw the face getting longer and shorter and rejected it. The locked face must keep the same shape in every frame. `nazar` becomes 0 only after the hill is up and the camera has come close. A version seen from behind exists in `film-peeth.js` (`#peeth`), the user did not choose it: use it only when asked.
 
 How it works:
 - `QADAM` holds the steps as points: hips `y`, forward bend `f`, knees `kR kL`, ankles `nR nL`, finger tip `T`, finger direction `da`. Ground is y = 2300. `mudra(q)` turns a step into a pose, solving both arms and legs, so planted feet and the pressing finger never slide.
 - `qadam(t, [[0,'khada'],[1.35,'jhuk',.95],[2.15,'veer',.5]])` moves between steps: each row is `[time it is reached, step, seconds the move takes]`.
 - `drishya(t, q, {cam:[x,y,zoom], hill, hx, crack, fall, exp, back, front})` draws the whole scene. `oonch(q)` gives the hill height that rests exactly on the finger: always use it, so the hill and finger never separate.
+- **Good animation, always (the user asked for better movement):**
+  - Weight: a small move the other way first (`uchhal(t, start, len)`), then the action, then a soft bounce when it lands. A heavy thing slips down a little between two efforts; it never rises evenly.
+  - Overlap: `qadam` moves hips and legs first, then the chest, then head and free arm (`DER` holds the delays). A foot that changes place is lifted, never slid.
+  - Follow-through: pass `lag: peeche(P, t)` to `drishya`, where `P` is the function time -> pose. Hair, cloth and garland then trail behind the body and settle.
+  - Blows: `dhool` (dust ring) and `kan` (pebbles and drops) with a short camera shake; put the sound on the same moment.
+  - Nothing is ever frozen: breathing and a light handheld camera are built into `drishya` (`still:1` turns the breathing off).
+  - After changing a pose, look at every third frame of a fast move, not only at the main poses: single bad frames hide there.
 - To lift something else (a chariot, a rock, Shiv dhanush), keep `QADAM` and replace `parvat()` with the new object, with its lowest point at the finger.
 - For kneeling alone use only steps `khada, jhuk, veer`. For getting up again, play them backwards.
-- `uthanaFilm` is the finished 28.6 s film. `node render.js <dir> final kadam` draws the step sheet.
+- `uthanaFilm` is the finished 30 s film. `node render.js <dir> final kadam` draws the step sheet.
 - Back view: `krishna({fit:'vraj', back:true})`, drawn inside `g.scale(-1,1)` so the lifting hand stays his left hand in both views. In `drishya` use `peeth:1` and give `hx`, camera x and effects a minus sign.
 - Going from back to front: hide the change behind something that passes close to the lens (`ped(u)`, u from -1 to 1) while the camera moves sideways before and after.
-- Side face: `yaw:1`; a small head turn: `yaw` from 0 to .7.
+- Side face: `yaw:1`, only when the user asks for a side view.
 - Moving camera: `drishya(..., {cam:[x,y,zoom], orb})`; `orb` swings the background, ground and people round him.
 - Pressing sounds: `boom` + `hit` at the landing and at the press, `dhol` during the lift, `conch` when it is up.
 
@@ -58,6 +65,7 @@ How it works:
 
 ## Files
 - `krishna.js`: the rig. `core.js`: brushes. `view.js`: light, sky, battlefield, grade. `film.js`: the 24 s film (11 shots), the example to copy for a new video. `sheet.js`: character sheets. `vraj.js`: Vraj outfit, flowers, flute, flute pose. `yamuna.js`: river bank, `tat(t,w,h,z,cx,cy,o)` draws the place and returns a function for the tree in front. `film-vraj.js`: the 24 s Yamuna film, `manga` (ink and dots), `tint` (ink to colour), `page` (five-panel page), `label` (caption box). `looks.js`: face options and final pictures.
+- `node render.js <dir> parts` writes transparent PNGs: every part, the standing poses and the 8 lifting steps (`krishna-kadam-1-khada.png` ...).
 - Needs node with Playwright (Chromium) and ffmpeg.
 
 ## Drawing him
