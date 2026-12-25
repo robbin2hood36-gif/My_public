@@ -1,0 +1,5 @@
+{"duration":16,"cues":[
+{"type":"real","kind":"tanpura","a":0,"b":16,"g":1.2},{"type":"real","kind":"bansuri_low","a":0.2,"b":3.4,"g":1.0},{"type":"real","kind":"bell","a":1.7,"g":0.5},
+{"type":"real","kind":"riser_real","a":3.3,"g":0.6},{"type":"real","kind":"hit","a":4.25,"g":0.8},{"type":"real","kind":"dhol","a":5.6,"g":0.9},{"type":"real","kind":"swish","a":6.1,"g":0.9},
+{"type":"real","kind":"conch","a":7.2,"g":0.9},{"type":"real","kind":"gong_real","a":7.2,"g":0.6},{"type":"real","kind":"dhol","a":9.6,"g":0.8},{"type":"real","kind":"whoosh","a":9.6,"g":0.6},
+{"type":"real","kind":"whoosh","a":11.7,"g":1.0},{"type":"real","kind":"boom","a":12.6,"g":0.7},{"type":"real","kind":"bansuri","a":12.9,"b":15.9,"g":1.1},{"type":"real","kind":"bell_shiva","a":13.7,"g":0.7}]}
