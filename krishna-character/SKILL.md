@@ -23,7 +23,7 @@ Use this first for a new story. The style is: few shots of 2 to 4 seconds, one s
 The user wants a lift to feel real, like the cartoons of their childhood: never let a heavy thing just float up. Always play the steps in this order (picture: `krishna-kadam.png`):
 1. `khada` stands in front of it and looks up (2 s)
 2. `jhuk` bends, hips go down first (about 1 s)
-3. `veer` lands on one knee in the superhero pose, other arm thrown back: thud, small camera shake, dust ring `dhool` (0.5 s, then hold 2 s)
+3. `veer` lands on one knee in the superhero pose: little finger on the ground, **the other hand on the raised knee**. That hand reaches the knee just before the finger touches the ground and stays there through the press; never leave it in the air (the user asked for this): thud, small camera shake, dust ring `dhool` (0.5 s, then hold 2 s)
 4. `dabana` presses the ground with the little finger (kani ungli): close-up, glowing cracks `daraar`, pebbles rise (2.5 s)
 5. face close-up: eyes closed, open, effort (`EXP.zor`, `EXP.zorse`) (2 s)
 6. `zor`, `aadha`, `upar` the slow lift in separate efforts with a short pause after each; hill and body tremble, soil falls (`mitti`), the camera pulls back (7 s)
