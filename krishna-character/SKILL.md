@@ -1,13 +1,22 @@
 ---
 name: krishna-character
-description: "Animate the user's own Shri Krishna character (lotus kavach, mor-mukut, pitambar; anime-mythic painted look with warm war-sky light) in vertical 1080x1920 shorts. Use when the user asks for a video, scene, pose, expression, thumbnail or picture with 'mera Krishna', 'Krishna character', 'kamal kavach wala', or says 'isi character se video'."
+description: "Animate the user's own Shri Krishna character (mor-pankh, pitambar, vaijayanti garland, flute on the Yamuna bank, or lotus kavach for battle; lean muscular manga-hero body, anime-mythic painted look, manga panels) in vertical 1080x1920 shorts. Use when the user asks for a video, scene, pose, expression, thumbnail or picture with 'mera Krishna', 'Krishna character', 'kamal kavach wala', 'Yamuna wala Krishna', 'bansuri', 'manga page', or says 'isi character se video'."
 ---
 # Krishna character
 
-Reply in Hinglish. The design is locked: look at `krishna-sheet.png` first. Change shapes, colours or ornaments in `krishna.js` only when the user asks. This is an original design; never copy another creator's frames, names or watermark. Keep it respectful: no gore, no mocking faces.
+Reply in Hinglish. The design is locked: look at `krishna-sheet-vraj.png` (main look) and `krishna-sheet.png` (battle look) first. Change shapes, colours or ornaments in `krishna.js` only when the user asks. This is an original design; never copy another creator's frames, names or watermark. Keep it respectful: no gore, no mocking faces.
+
+## Two outfits
+- **Vraj (main):** pass `fit:'vraj'`. No armour; use it for every peaceful, devotional or childhood-land scene.
+- **Yuddh:** leave `fit` out. Lotus kavach, bow, chakra.
+
+## Locked face and body
+- Jaw: `faceShape(0)`, defined corners, exactly midway between the first sharp version and the later wide one. The user chose this; do not remove, sharpen or widen it.
+- Body: V-shaped torso, chest, six-pack, rib and side muscles in `torsoSkin()`; deltoid, biceps, triceps and forearm in `armPic()`.
+- Each arm is one continuous picture made for its current bend, so the elbow never shows a joint. Never go back to separate upper-arm and forearm sprites. Check the elbow close up after making a new pose.
 
 ## Files
-- `krishna.js`: the rig. `core.js`: brushes. `view.js`: light, sky, battlefield, grade. `film.js`: the 24 s film (11 shots), the example to copy for a new video. `sheet.js`: character sheet.
+- `krishna.js`: the rig. `core.js`: brushes. `view.js`: light, sky, battlefield, grade. `film.js`: the 24 s film (11 shots), the example to copy for a new video. `sheet.js`: character sheets. `vraj.js`: Vraj outfit, flowers, flute, flute pose. `yamuna.js`: river bank, `tat(t,w,h,z,cx,cy,o)` draws the place and returns a function for the tree in front. `film-vraj.js`: the 24 s Yamuna film, `manga` (ink and dots), `tint` (ink to colour), `page` (five-panel page), `label` (caption box). `looks.js`: face options and final pictures.
 - Needs node with Playwright (Chromium) and ffmpeg.
 
 ## Drawing him
@@ -15,14 +24,16 @@ Reply in Hinglish. The design is locked: look at `krishna-sheet.png` first. Chan
 - `exp`: `EXP.shaant, muskaan, hansi, karuna, krodh, garjan, hairaan, dhyan`. Blend with `mixE(a, b, 0..1)`. Talking: animate `open` 0..0.6 on the current expression. `lx, ly` move the eyes, `glow` lights them.
 - `side: 1` gives the side face looking right (use with the bow poses).
 - `pose`: `POSE.khada, chakra, yuddh, abhay, nishana, dhanush`. Blend with `mixP(a, b, 0..1)`. New pose: `aR/aL` = [shoulder, elbow, wrist], `lR/lL` = [hip, knee] in radians, `hR/hL` = `relax, open, fist, index`, plus `lean, hip, head`. R/L are the viewer's right and left.
+- `POSE.bansuri` with `EXP.leen` (eyes closed) or `EXP.madhur` plays the flute. `EXP.manohar, mohan, khili` are the charming smiles. All three work best with `fit:'vraj'`.
 - `turn` -1..1 is a small head turn, `wind` 0..2.5 moves hair and cloth. Breathing and blinking are automatic.
 - Bow: blend `POSE.nishana` to `POSE.dhanush` with `side: 1`, then call `bowPose(pose, t, {glow, arrow, pull})` after the lit character; the hands set the draw. `teer(x, y, scale, t, glow)` is the arrow alone, for flight.
-- `chakra(x, y, scale, t, alpha)`; `tip(pose.aR, 1)` gives the raised fingertip.
+- `chakra(x, y, scale, t, alpha)`; `tip(pose.aR, 1)` gives the raised fingertip (measured for the battle look only).
 - Always draw `krishnaShadow(pose)` first, then `lit(() => krishna({...}))`, and `grade(w, h)` last.
 
 ## Making a video
 1. Copy the folder. In `film.js` set `DUR`, `CUT` (shot start times) and write one block per shot. Good sizes: full body zoom 0.56 at y 810, bust 1.7 at y -110, eyes 3.8 at y -130. `back(t, zoom, x, y, field, sky | skyV | skyD, speed)`, `drift` (smoke), `speed` (wind lines), `embers`, `petals`, `flash`, `shake` are ready in `film.js`.
 2. `node render.js <dir> stills 0.5,2,4` and look at every shot; show the user before the full render.
 3. `node render.js <dir> 30 <from> <to>` makes frames; run four ranges at once, then join with ffmpeg (`build.sh` shows how; its sound step needs the `brahmand-skill` folder in `BK`).
-4. `node render.js <dir> sheet` and `node render.js <dir> parts` export the sheet and transparent PNGs.
+4. `node render.js <dir> sheet` and `node render.js <dir> parts` export the sheets and transparent PNGs. `final chehra,sharir,bansuri` and `page` export the big pictures and the manga page.
+5. `FILM=yuddh` in front of a command uses `film.js`; without it `film-vraj.js` is used.
 Ask the user before adding any voice. Say plainly that you cannot hear the sound.
