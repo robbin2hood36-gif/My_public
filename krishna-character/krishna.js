@@ -194,18 +194,51 @@ sprite('pauldron',-160,-140,190,170,()=>{ // two layers of petals over the shoul
   paint(S([[-96,-34],[-52,-88],[30,-100],[100,-62],[132,14],[126,74,1],[80,52],[40,80,1],[2,54],[-40,70,1],[-72,24]],true),MT.gold,{k:.7,n:26,w:8});emb(S([[-84,-26],[-40,-72],[34,-82],[94,-44],[118,18]]),7);emb(spiral(24,-10,30,1.6,2.4,1),7);gem(24,-10,10);emb(S([[-56,40],[-20,20],[0,24]]),5)});
 sprite('bracer',-110,20,110,310,()=>{g.scale(1.1,1);
   paint(S([[-74,70,1],[0,44],[74,70,1],[66,160],[46,268,1],[0,284],[-46,268,1],[-68,160]],true),MT.gold,{k:.6,n:34,w:8,seed:5});emb(S([[-58,84],[0,58],[56,84]]),7);emb(S([[-43,258],[0,274],[43,258]]),7);lotus(0,196,50,MT.goldD);emb(S([[0,204],[0,226],[0,246]]),5);two(s=>emb(mm(s,spiral(22,116,17,1.4,.4,-1)),5));gem(0,180,10,'#1F56C4','#9FD0FF')});
-// ===== HANDS =====
-const fing=(P,w,sd=1)=>{const C=S(P,false,4),T=tube(C,u=>w*(u<.05?.8:u>.84?Math.sqrt(Math.max(.03,1-Math.pow((u-.84)/.16,2))):1-.16*u+.05*Math.cos(u*13)));paint(T,MT.skin,{k:.26,n:4,w:5,seed:sd});const e=C[C.length-4],d=C[C.length-9],a=Math.atan2(e[1]-d[1],e[0]-d[0]);return{e,a}};
-const nail=f=>{g.save();g.translate(f.e[0],f.e[1]);g.rotate(f.a);g.fillStyle='#C98AA0';g.beginPath();g.ellipse(-2,0,8.5,6,0,0,TAU);g.fill();g.strokeStyle='#3a1c3c';g.lineWidth=2;g.stroke();g.fillStyle='rgba(255,240,230,.7)';g.beginPath();g.ellipse(0,-1.5,4,1.8,0,0,TAU);g.fill();g.restore()};
-const wrist=()=>{paint(S([[-34,-6,1],[0,2],[34,-6,1],[34,14,1],[0,22],[-34,14,1]],true),MT.gold,{k:.25,n:4,w:5});for(let i=-2;i<=2;i++)pearl(i*13,9-Math.abs(i)*1.5,4)};
-sprite('h_relax',-110,-20,110,260,()=>{nail(fing([[34,96],[42,130],[40,162],[30,184]],21,1));nail(fing([[14,102],[20,146],[15,184],[4,206]],24,2));nail(fing([[-8,102],[-6,150],[-13,190],[-24,210]],25,3));
-  paint(S([[-32,-4],[-40,40],[-44,90],[-30,116],[8,120],[40,108],[46,60],[34,-4]],true),MT.skin,{k:.6,n:14,w:7});nail(fing([[-30,98],[-34,138],[-44,172],[-54,190]],24,4));nail(fing([[-34,30],[-60,66],[-66,108],[-58,138]],27,5));[[-6,60,-10,96],[12,60,12,98]].forEach(q=>ink([[q[0],q[1]],[(q[0]+q[2])/2+1,(q[1]+q[3])/2],[q[2],q[3]]],1,3,'#3f2a58',1,.6));wrist()},2);
-sprite('h_open',-130,-20,130,280,()=>{fing([[-34,96],[-50,140],[-58,184],[-62,206]],22,1);fing([[-12,104],[-18,154],[-20,206],[-20,234]],25,2);fing([[12,104],[18,154],[22,204],[24,230]],25,3);fing([[34,94],[46,136],[56,176],[62,198]],22,4);
-  paint(S([[-32,-4],[-42,40],[-48,92],[-34,114],[10,120],[42,108],[50,62],[34,-4]],true),MT.skin,{k:.6,n:14,w:7,fx:()=>blob(arc(2,64,24,28),12,'#E8A6A0',.5)});fing([[32,26],[64,56],[82,94],[92,124]],28,5);
-  ink(S([[36,40],[14,58],[6,96]]),1,3.6,'#3f2450',1,.8);ink(S([[-40,78],[-10,68],[30,82]]),1,3.2,'#3f2450',1,.7);wrist()},2);
-const fistB=()=>{paint(S([[-32,-4],[-48,34],[-50,84],[-30,104],[30,104],[50,82],[48,30],[32,-4]],true),MT.skin,{k:.6,n:12,w:7})};
-sprite('h_fist',-110,-20,110,180,()=>{fistB();[[-34,22],[-12,25],[11,25],[33,21]].forEach(([x,w],i)=>paint(S([[x-w/2,64],[x-w/2+2,48],[x+w/2-2,48],[x+w/2,64],[x+w/2-1,112],[x,122],[x-w/2+1,112]],true),MT.skin,{k:.25,n:3,w:5.5,seed:i+2}));fing([[-44,40],[-34,76],[-6,94],[18,92]],26,7);wrist()},2);
-sprite('h_index',-110,-20,110,280,()=>{nail(fing([[24,72],[27,130],[26,190],[25,232]],25,2));fistB();[[-34,22],[-12,24],[10,24]].forEach(([x,w],i)=>paint(S([[x-w/2,58],[x-w/2+2,44],[x+w/2-2,44],[x+w/2,58],[x+w/2-1,102],[x,112],[x-w/2+1,102]],true),MT.skin,{k:.25,n:3,w:5.5,seed:i+2}));fing([[42,36],[36,64],[12,80],[-12,82]],26,7);wrist()},2);
+// ===== HANDS ===== drawn like the arms: one silhouette, fingers grow out of the palm (no line at the root).
+// frame: wrist at 0,0, fingers toward +y. Back of the hand: thumb at -x. Palm view: thumb at +x.
+const HX=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-k)+parseInt(b.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
+const hskin=()=>lg(0,-10,0,215,[0,HX(MT.skin.t,MT.skin.b,.22)],[1,HX(MT.skin.t,MT.skin.b,.82)]);
+const layer=(fn,mask)=>{const c=mk(g.canvas.width,g.canvas.height),T=g.getTransform();on(c,()=>{g.setTransform(T);fn();if(mask){g.globalCompositeOperation='destination-out';mask()}});g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);g.restore()};
+// f = {p: root > knuckle > joint > tip, w, nail, back (creases of the back) , curl}
+const fShape=f=>{f={...f,w:f.w+(f.top?1.5:2.2)};const C=S(f.p,false,8),n=C.length-1,bp=(u,c,s)=>Math.exp(-Math.pow((u-c)/s,2)),j=f.j||[.5,.78],W=u=>f.w*(1.02-.24*u+.075*bp(u,j[0],.09)+.05*bp(u,j[1],.07)-.03*bp(u,(j[0]+j[1])/2,.07)),L=[],R=[];let a=0;
+  C.forEach((c,i)=>{const q=C[Math.min(n,i+1)],r=C[Math.max(0,i-1)];a=Math.atan2(q[1]-r[1],q[0]-r[0]);const w=W(i/n)/2;L.push([c[0]+Math.sin(a)*w,c[1]-Math.cos(a)*w]);R.push([c[0]-Math.sin(a)*w,c[1]+Math.cos(a)*w])});
+  const e=C[n],w=W(1)/2,cap=[];for(let i=1;i<10;i++){const q=-Math.PI/2+Math.PI*i/10,x=Math.cos(q)*w*1.12,y=Math.sin(q)*w;cap.push([e[0]+Math.cos(a)*x-Math.sin(a)*y,e[1]+Math.sin(a)*x+Math.cos(a)*y])}
+  const rc=[];if(f.round){const o=C[0],b=Math.atan2(C[1][1]-o[1],C[1][0]-o[0]),q0=W(0)/2;for(let i=1;i<10;i++){const q=Math.PI/2+Math.PI*i/10,x=Math.cos(q)*q0*.8,y=Math.sin(q)*q0;rc.push([o[0]+Math.cos(b)*x-Math.sin(b)*y,o[1]+Math.sin(b)*x+Math.cos(b)*y])}}
+  const at=u=>{const i=Math.min(n-1,Math.floor(u*n)),c=C[i],d=C[i+1];return{p:c,a:Math.atan2(d[1]-c[1],d[0]-c[0]),w:W(u)}};return{...f,poly:[...L,...cap,...R.slice().reverse(),...rc],open:[...L.slice(f.k??3),...cap,...R.slice(f.k??3).reverse(),...rc,...(f.round?[L[0]]:[])],e,a,j,at,ew:w*2}};
+const fDraw=F=>layer(()=>{g.save();trace(F.poly);g.clip();g.fillStyle=hskin();g.fillRect(-140,-40,280,320);soft(F.poly,-F.w*.2,-F.w*.12,F.w*.22,MT.skin.s,.6);soft(F.poly,F.w*.16,0,F.w*.16,MT.skin.s,.34);
+    F.j.forEach((u,i)=>{const q=F.at(u);blob(arc(q.p[0]-1.5,q.p[1]-2,F.w*.24,F.w*.24),3.5,MT.skin.l,F.back?.55:.2);if(!F.back){const m=F.at(Math.max(0,u-.14));blob(arc(m.p[0],m.p[1],F.w*.25,F.w*.34),4,'#E8AFA4',.42)}});blob(arc(F.e[0]-Math.cos(F.a)*2,F.e[1]-Math.sin(F.a)*2,F.w*.26,F.w*.26),4,'#E0A4A2',.45);g.restore();
+    F.j.forEach((u,i)=>{const q=F.at(u);g.save();g.translate(...q.p);g.rotate(q.a);const h=q.w*(F.back?.26:.36);ink(S(F.back?[[-1.5,-h],[2,0],[-1.5,h]]:[[1,-h],[-1,0],[1,h]]),1,2.4,'#3f2450',1,.62);if(F.back&&!i)ink(S([[4,-h*.7],[6.5,0],[4,h*.7]]),1,1.9,'#3f2450',1,.42);g.restore()});
+    if(F.nail){g.save();g.translate(F.e[0],F.e[1]);g.rotate(F.a);const a=F.ew*.36,b=F.ew*.3,x=F.ew*.12+(F.nx||0);g.translate(x,F.ny||0);const N=S([[-a,-b*.8],[-a*1.25,0],[-a,b*.8],[a*.4,b],[a*.95,b*.45],[a*.95,-b*.45],[a*.4,-b]],true,6);g.fillStyle='#D59BA4';trace(N);g.fill();ink(N,1,1.8,'#4a2648',.1,.85);g.fillStyle='rgba(255,240,232,.75)';g.beginPath();g.ellipse(-a*.1,-b*.35,a*.55,b*.2,0,0,TAU);g.fill();g.restore()}
+    ink(F.open,1,3.9,INK,.5)},
+  F.fade===0?null:()=>{const o=F.p[0],z=(F.fade||24)*1.15;g.fillStyle=rg(o[0],o[1],z,[0,'#000'],[.5,'#000'],[1,'rgba(0,0,0,0)']);g.fillRect(-140,-40,280,320)});
+// palm P, fingers behind it, fingers in front, marks on the palm
+const hand=(P,Fs,marks)=>{const Q=S(P,true),F=Fs.map(fShape);g.save();g.beginPath();g.rect(-140,-3,280,300);g.clip();g.strokeStyle=INK;g.lineWidth=8;g.lineJoin='round';[Q,...F.map(f=>f.poly)].forEach(q=>{trace(q);g.closePath();g.stroke()});g.restore();g.fillStyle=hskin();F.forEach(f=>{trace(f.poly);g.fill()});
+  g.save();trace(Q);g.clip();g.fillStyle=hskin();g.fillRect(-140,-40,280,320);soft(Q,-10,3,11,MT.skin.s,.5);soft(Q,8,3,8,MT.skin.s,.3);marks&&marks(0);g.restore();const mid=F.filter(f=>!f.top),top=F.filter(f=>f.top);mid.forEach(fDraw);marks&&marks(1);top.forEach(fDraw);
+  paint(S([[-35,-6,1],[0,2],[35,-6,1],[35,13,1],[0,21],[-35,13,1]],true),MT.gold,{k:.25,n:4,w:5});for(let i=-2;i<=2;i++)pearl(i*13,8-Math.abs(i)*1.5,4)};
+const BACK=[[-31,-14],[-33,12],[-40,36],[-45,62],[-45,86],[-37,102],[0,109],[32,102],[43,86],[44,58],[38,28],[32,8],[31,-14]],PALM=[[-31,-14],[-34,12],[-43,42],[-46,70],[-42,94],[-28,106],[4,110],[34,105],[45,90],[48,66],[44,36],[35,12],[31,-14]];
+// back of the hand: knuckles and tendons
+const backM=(y,xs)=>l=>{if(!l){xs.forEach(([x,q],i)=>{blob(arc(x,y+q,8.5,7),4,MT.skin.l,.6);blob(arc(x+(i<2?9:10),y+q+3,3,7),3,MT.skin.s,.4)});blob(arc(2,46,20,26),10,MT.skin.l,.22)}else{xs.forEach(([x,q])=>ink(S([[x-6,y+q-3],[x,y+q-8],[x+6,y+q-3]]),1,2.2,'#3f2450',1,.45));xs.slice(0,3).forEach(([x,q])=>ink(S([[x,y+q-16],[x*.8,y+q-32],[x*.62,y+q-46]]),1,2.4,'#3f2450',1,.38))}};
+const KN=[[-31,0],[-10,3],[12,2],[31,-5]];
+sprite('h_relax',-110,-20,110,260,()=>hand(BACK,[
+  {p:[[32,72],[35,100],[38,132],[36,156]],w:19.5,nail:1,back:1},{p:[[12,78],[13,108],[15,148],[12,178]],w:22.5,nail:1,back:1},{p:[[-10,80],[-11,110],[-10,154],[-13,188]],w:23.5,nail:1,back:1},{p:[[-31,76],[-34,106],[-35,144],[-32,172]],w:22.5,nail:1,back:1},
+  {p:[[-20,22],[-45,52],[-59,82],[-60,108]],w:26,j:[.46,.76],nail:1,back:1,nx:-1,top:1,fade:34,k:7}],backM(92,KN)),2);
+const palmM=l=>{if(!l){blob(arc(27,46,15,30,0,TAU,.35),8,'#EBB3A6',.62);blob(arc(-30,52,11,30),8,'#EBB3A6',.45);[[30,94],[9,98],[-12,97],[-31,88]].forEach(([x,y])=>blob(arc(x,y,9,6),4,'#EBB3A6',.55));blob(arc(-2,62,15,19),9,MT.skin.s,.34)}else{ink(S([[43,79],[20,76],[5,54],[6,24]]),1,3.2,'#3f2450',.9,.72);ink(S([[43,80],[12,77],[-26,58]]),1,2.8,'#3f2450',1,.62);ink(S([[-43,80],[-14,84],[12,97]]),1,2.8,'#3f2450',1,.62)}};
+sprite('h_open',-130,-20,130,280,()=>hand(PALM,[
+  {p:[[-31,74],[-37,102],[-45,130],[-52,154]],w:19.5},{p:[[-12,80],[-14,110],[-18,152],[-21,183]],w:22.5},{p:[[10,82],[12,112],[14,158],[15,193]],w:23.5},{p:[[31,78],[36,106],[43,146],[47,176]],w:22.5},
+  {p:[[16,24],[45,50],[67,74],[84,98]],w:27,j:[.5,.8],top:1,fade:36,k:8}],palmM),2);
+// fist from the back (thumb folded in front of the first finger), and the same fist from the palm side holding a bow
+sprite('h_fist',-110,-20,110,180,()=>hand([[-31,-14],[-34,14],[-43,42],[-45,72],[-36,90],[0,95],[33,90],[44,72],[43,40],[34,12],[31,-14]],[
+  {p:[[32,58],[33,80],[31,96]],w:22,j:[.42,.99],back:1},{p:[[11.5,60],[12,84],[10.5,101]],w:24,j:[.42,.99],back:1},{p:[[-11,60],[-11,85],[-11.5,103]],w:24.5,j:[.42,.99],back:1},{p:[[-33,58],[-34,81],[-33,98]],w:23.5,j:[.42,.99],back:1},
+  {p:[[-18,20],[-44,42],[-55,70],[-46,95]],w:25,j:[.48,.78],nail:1,back:1,top:1,fade:34,k:7}],backM(76,KN)),2);
+const curled=(x,w,y=112,l=45)=>({p:[[x,y],[x+.5,y-l*.34],[x+.5,y-l*.68],[x,y-l]],w,j:l<40?[.4,.99]:[.35,.7],fade:0,k:0,round:1});
+const GP=[[-31,-14],[-34,14],[-45,42],[-48,76],[-44,104],[-20,117],[20,117],[44,106],[48,74],[45,38],[35,12],[31,-14]],gripM=l=>{if(!l)blob(arc(30,34,15,22),8,'#EBB3A6',.5)};
+sprite('h_grip',-110,-20,110,180,()=>hand(GP,[curled(-34,21,107),curled(-12,23.5),curled(11,24,112,37),curled(33.5,22.5,108,24),{p:[[22,18],[48,42],[43,70],[12,82]],w:26,j:[.5,.8],nail:1,back:1,top:1,fade:32,k:7}],gripM),2);
+sprite('h_index',-110,-20,110,280,()=>hand([[-31,-14],[-34,14],[-45,42],[-48,74],[-44,100],[-20,110],[14,109],[36,104],[46,84],[46,40],[35,12],[31,-14]],[
+  {p:[[31,72],[32,102],[33,148],[31,184]],w:23.5},curled(-34,21,102),curled(-12,23.5,106),curled(11,23.5,106,28),{p:[[24,18],[48,44],[36,70],[2,78]],w:26,j:[.5,.8],nail:1,back:1,top:1,fade:32,k:7}],gripM),2);
+// flute: fingers arch over the bamboo (it crosses at y 128), the thumb holds it from below; B lifts another finger
+[['A',2],['B',0]].forEach(([n,up])=>sprite('h_play'+n,-120,-20,120,210,()=>{const u=i=>i===up?1:0,f=(i,x,y,k,m,e,w)=>({p:[[x,y],k,[m[0]+u(i)*3,m[1]+u(i)*6],[e[0]+u(i)*5,e[1]+u(i)*13]],w,nail:1,back:1,j:[.48,.8]});
+  hand(BACK,[f(3,32,70,[37,98],[41,122],[38,140],19.5),f(2,12,76,[14,106],[17,136],[15,156],22.5),f(1,-10,78,[-10,110],[-8,142],[-9,163],23.5),f(0,-31,74,[-34,104],[-33,134],[-29,155],22.5),
+  {p:[[-20,22],[-46,48],[-61,72],[-62,96]],w:25.5,j:[.46,.76],nail:1,back:1,top:1,fade:34,k:7}],backM(90,KN))},2));
 // ===== LEGS =====
 const thighP=()=>{const P=S([[-116,-120],[40,-136],[156,-92],[212,40],[232,200],[218,380],[198,520],[190,630],[150,716],[44,752],[-44,744],[-104,690],[-96,560],[-74,430],[-94,270],[-118,90]],true);
   const F=[[[-70,-90],[60,40],[160,240],[196,470]],[[-80,-50],[24,140],[112,370],[156,640]],[[-90,30],[-16,230],[52,460],[86,716]],[[-104,130],[-62,340],[-14,540],[8,736]],[[50,-120],[150,10],[204,170],[214,330]],[[-40,-110],[100,20],[186,200],[210,400]]];
@@ -268,7 +301,7 @@ function teer(x,y,s,t,glow){g.save();g.translate(x,y);g.scale(s,s);const L=1120;
 // ===== EXPRESSIONS and POSES =====
 const EXP={shaant:{eyeL:.62,eyeR:.62,smile:.35},muskaan:{eyeL:.85,eyeR:.85,smile:.95,wide:.35,browIn:.45,browOut:.15},hansi:{eyeL:0,eyeR:0,happy:1,smile:1,open:.55,wide:.6,browIn:1.0,browOut:.1},krodh:{eyeL:.72,eyeR:.72,smile:-.4,browIn:-.95,browOut:.35,glow:.75},garjan:{eyeL:.95,eyeR:.95,smile:-.3,open:.85,wide:.45,teeth:2,browIn:-1.1,browOut:.5,glow:1},hairaan:{eyeL:1.13,eyeR:1.13,smile:-.1,open:.5,teeth:0,wide:-.35,browIn:.8,browOut:.8},dhyan:{eyeL:0,eyeR:0,smile:.25},karuna:{eyeL:.66,eyeR:.66,smile:-.15,browIn:.8,browOut:-.45,ly:.3}};
 const POSE={khada:{aR:[.2,.16,0],aL:[.26,.1,0],hR:'relax',hL:'relax',lR:[.13,.05],lL:[.08,-.02],lean:.015,hip:8},abhay:{aR:[.42,2.35,.1],aL:[.24,.2,0],hR:'open',hL:'relax',lR:[.1,-.02],lL:[.15,.06],lean:-.015,hip:-8},chakra:{aR:[1.05,1.92,.08],aL:[.36,.25,0],hR:'index',hL:'fist',head:.03,lR:[.24,.1],lL:[.2,-.02],lean:-.03,hip:-12},yuddh:{aR:[.62,1.0,0],aL:[.75,.35,0],hR:'fist',hL:'fist',lR:[.5,.42],lL:[.34,-.04],lean:.07,hip:26,head:-.05}};
-POSE.dhanush={aR:[1.52,.04,0],aL:[1.62,2.93,-.1],hR:'fist',hL:'fist',lR:[.86,.8],lL:[.62,.02],lean:-.05,hip:20,head:.02};
+POSE.dhanush={aR:[1.52,.04,0],aL:[1.62,2.93,-.1],hR:'grip',hL:'fist',lR:[.86,.8],lL:[.62,.02],lean:-.05,hip:20,head:.02};
 POSE.nishana={...POSE.dhanush,aR:[.95,1.05,0],aL:[1.3,3.02,-.1],lR:[.5,.4],lL:[.4,0]};
 // bow held by both hands of a pose: the string hand and the grip hand decide the draw
 function bowPose(p,t,o={}){const G=tip(p.aR,1,68),N=tip(p.aL,-1,77),d=Math.hypot(G[0]-N[0],G[1]-N[1]),a=Math.atan2(G[1]-N[1],G[0]-N[0]);g.save();g.translate(p.hip||0,860);g.rotate(p.lean||0);g.translate(0,-860);g.translate(...G);g.rotate(a);dhanush(0,0,o.pull??Math.max(0,(d-150)/1.1),t,o.glow||0,o.arrow!==false);g.restore()}
@@ -276,7 +309,7 @@ const NUM=['eyeL','eyeR','happy','smile','open','wide','browIn','browOut','glow'
 const mixE=(a,b,u)=>{const o={};NUM.forEach(n=>{const d=n==='teeth'?1:0;o[n]=n==='teeth'?(u<.5?a:b)[n]??1:lerp(a[n]||0,b[n]||0,u)});return o};
 const mixP=(a,b,u)=>{const L=(x,y)=>x.map((v,i)=>lerp(v,y[i],u)),h=u<.5?a:b;return{aR:L(a.aR,b.aR),aL:L(a.aL,b.aL),hR:h.hR,hL:h.hL,flute:h.flute,sR:L(a.sR||[1,1],b.sR||[1,1]),sL:L(a.sL||[1,1],b.sL||[1,1]),head:lerp(a.head||0,b.head||0,u),lean:lerp(a.lean||0,b.lean||0,u),hip:lerp(a.hip||0,b.hip||0,u),lR:L(a.lR,b.lR),lL:L(a.lL,b.lL)}};
 // tip of the raised index finger in body units (for the chakra)
-function tip(P,s,L=255){let x=0,y=0,a=0;const go=(r,l)=>{a-=r;x+=Math.sin(-a)*l;y+=Math.cos(a)*l};go(P[0],330);go(P[1],296);go(P[2],L);return[s*(252+x),188+y]}
+function tip(P,s,L=217){let x=0,y=0,a=0;const go=(r,l)=>{a-=r;x+=Math.sin(-a)*l;y+=Math.cos(a)*l};go(P[0],330);go(P[1],296);go(P[2],L);return[s*(252+x),188+y]}
 // contact shadow, drawn straight on the ground before the lit character
 function krishnaShadow(p){two(s=>{const q=s>0?p.lR:p.lL,x=(p.hip||0)+s*(116+680*Math.sin(q[0])+606*Math.sin(q[0]-q[1])),y=905+680*Math.cos(q[0])+606*Math.cos(q[0]-q[1])+118;g.save();g.translate(x,y);g.scale(1,.17);g.fillStyle=rg(0,0,230,[0,'rgba(20,6,16,.75)'],[.5,'rgba(20,6,16,.4)'],[1,'rgba(20,6,16,0)']);g.fillRect(-230,-230,460,460);g.restore()});}
 const HS=.8;

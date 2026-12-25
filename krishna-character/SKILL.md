@@ -13,6 +13,7 @@ Reply in Hinglish. The design is locked: look at `krishna-sheet-vraj.png` (main 
 ## Locked face and body
 - Jaw: `faceShape(0)`, defined corners, exactly midway between the first sharp version and the later wide one. The user chose this; do not remove, sharpen or widen it.
 - Body: V-shaped torso, chest, six-pack, rib and side muscles in `torsoSkin()`; deltoid, biceps, triceps and forearm in `armPic()`.
+- Hands: `hand(palm, fingers, marks)` paints one silhouette; fingers and thumb grow out of the palm with joints and nails. Thumb at -x = back of the hand, thumb at +x = palm view. Never stick separate finger tubes on. Look at a new hand close up.
 - Flower garland (`vanmala`): ends at the middle of the belly, between the chest and the navel. The user chose this length (knee-length was too long, chest-length too short); keep it.
 - Each arm is one continuous picture made for its current bend, so the elbow never shows a joint. Never go back to separate upper-arm and forearm sprites. Check the elbow close up after making a new pose.
 
@@ -24,7 +25,7 @@ Reply in Hinglish. The design is locked: look at `krishna-sheet-vraj.png` (main 
 `krishna({t, exp, pose, turn, head, wind, blink, z, side})`, units: chin at 0,0, feet near y 2480, feather tips near y -700; the figure is about 7.5 heads tall. Keep these proportions and the angular jaw.
 - `exp`: `EXP.shaant, muskaan, hansi, karuna, krodh, garjan, hairaan, dhyan`. Blend with `mixE(a, b, 0..1)`. Talking: animate `open` 0..0.6 on the current expression. `lx, ly` move the eyes, `glow` lights them.
 - `side: 1` gives the side face looking right (use with the bow poses).
-- `pose`: `POSE.khada, chakra, yuddh, abhay, nishana, dhanush`. Blend with `mixP(a, b, 0..1)`. New pose: `aR/aL` = [shoulder, elbow, wrist], `lR/lL` = [hip, knee] in radians, `hR/hL` = `relax, open, fist, index`, plus `lean, hip, head`. R/L are the viewer's right and left.
+- `pose`: `POSE.khada, chakra, yuddh, abhay, nishana, dhanush`. Blend with `mixP(a, b, 0..1)`. New pose: `aR/aL` = [shoulder, elbow, wrist], `lR/lL` = [hip, knee] in radians, `hR/hL` = `relax, open, fist, grip` (palm side, holding a bow)`, index, play` (flute), plus `lean, hip, head`. R/L are the viewer's right and left.
 - `POSE.bansuri` with `EXP.leen` (eyes closed) or `EXP.madhur` plays the flute. `EXP.manohar, mohan, khili` are the charming smiles. All three work best with `fit:'vraj'`.
 - `turn` -1..1 is a small head turn, `wind` 0..2.5 moves hair and cloth. Breathing and blinking are automatic.
 - Bow: blend `POSE.nishana` to `POSE.dhanush` with `side: 1`, then call `bowPose(pose, t, {glow, arrow, pull})` after the lit character; the hands set the draw. `teer(x, y, scale, t, glow)` is the arrow alone, for flight.
