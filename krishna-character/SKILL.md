@@ -13,6 +13,7 @@ Reply in Hinglish. The design is locked: look at `krishna-sheet-vraj.png` (main 
 ## Locked face and body
 - Jaw: `faceShape(0)`, defined corners, exactly midway between the first sharp version and the later wide one. The user chose this; do not remove, sharpen or widen it.
 - Body: V-shaped torso, chest, six-pack, rib and side muscles in `torsoSkin()`; deltoid, biceps, triceps and forearm in `armPic()`.
+- Flower garland (`vanmala`): short, ending just under the chest, so the abs and belt stay visible. The user chose this; do not lengthen it.
 - Each arm is one continuous picture made for its current bend, so the elbow never shows a joint. Never go back to separate upper-arm and forearm sprites. Check the elbow close up after making a new pose.
 
 ## Files
