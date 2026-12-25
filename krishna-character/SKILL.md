@@ -61,6 +61,9 @@ The user wants the 2.5D anime look: flat painted layers in real depth, and a cam
 - Soft focus on far layers comes by itself in close shots (`dof` in pixels to change it). `kohra` = mist bands, `kiran` = light shafts through the gap, `boond` = big drops near the lens.
 - For a new place, sort it into sky, far country, the solid place with everyone in it, and near things. Only the first two and the last move at their own speed.
 
+## Divine halo (prabhamandal): `aura.js`
+When the great deed is done (the hill is up), a **small, light** golden halo appears behind his head: a soft glow with one thin ring, a little outside the hair (size `AURA_S` = 1.25, chosen by the user: 1 was too small). The user saw a big one with petals and rays and rejected it; do not make it bigger, solid or decorated. Pass `aura:0..1` to `drishya` (`aura:k(v,.7,2.1)`), or call `prabha(x, y, t, a)` before `krishna()`, with `sirKahan(q)` for the middle of the head. It stays behind hair, mor pankh and arm. Use it for divine moments only, after the deed. Pictures: `krishna-aura.png` (halo alone), `krishna-aura-dharan.png`.
+
 ## Two outfits
 - **Vraj (main):** pass `fit:'vraj'`. No armour; use it for every peaceful, devotional or childhood-land scene.
 - **Yuddh:** leave `fit` out. Lotus kavach, bow, chakra.

@@ -248,6 +248,19 @@
 "kind": "gong_real",
 "a": 27.7,
 "g": 0.35
+},
+{
+"type": "real",
+"kind": "bell",
+"a": 23.6,
+"g": 0.5
+},
+{
+"type": "real",
+"kind": "ghungroo",
+"a": 23.5,
+"b": 25.0,
+"g": 0.3
 }
 ]
 }
