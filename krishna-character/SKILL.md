@@ -7,19 +7,21 @@ description: "Animate the user's own Shri Krishna character (lotus kavach, mor-m
 Reply in Hinglish. The design is locked: look at `krishna-sheet.png` first. Change shapes, colours or ornaments in `krishna.js` only when the user asks. This is an original design; never copy another creator's frames, names or watermark. Keep it respectful: no gore, no mocking faces.
 
 ## Files
-- `krishna.js`: the rig. `core.js`: brushes. `view.js`: light, sky, battlefield, grade. `film.js`: the 16 s test film, the example to copy for a new video. `sheet.js`: character sheet.
+- `krishna.js`: the rig. `core.js`: brushes. `view.js`: light, sky, battlefield, grade. `film.js`: the 24 s film (11 shots), the example to copy for a new video. `sheet.js`: character sheet.
 - Needs node with Playwright (Chromium) and ffmpeg.
 
 ## Drawing him
-`krishna({t, exp, pose, turn, head, wind, blink, z})`, units: chin at 0,0, one head = 400, feet near y 2480, feather tips near y -890.
+`krishna({t, exp, pose, turn, head, wind, blink, z, side})`, units: chin at 0,0, feet near y 2480, feather tips near y -700; the figure is about 7.5 heads tall. Keep these proportions and the angular jaw.
 - `exp`: `EXP.shaant, muskaan, hansi, karuna, krodh, garjan, hairaan, dhyan`. Blend with `mixE(a, b, 0..1)`. Talking: animate `open` 0..0.6 on the current expression. `lx, ly` move the eyes, `glow` lights them.
-- `pose`: `POSE.khada, chakra, yuddh, abhay`. Blend with `mixP(a, b, 0..1)`. New pose: `aR/aL` = [shoulder, elbow, wrist], `lR/lL` = [hip, knee] in radians, `hR/hL` = `relax, open, fist, index`, plus `lean, hip, head`. R/L are the viewer's right and left.
+- `side: 1` gives the side face looking right (use with the bow poses).
+- `pose`: `POSE.khada, chakra, yuddh, abhay, nishana, dhanush`. Blend with `mixP(a, b, 0..1)`. New pose: `aR/aL` = [shoulder, elbow, wrist], `lR/lL` = [hip, knee] in radians, `hR/hL` = `relax, open, fist, index`, plus `lean, hip, head`. R/L are the viewer's right and left.
 - `turn` -1..1 is a small head turn, `wind` 0..2.5 moves hair and cloth. Breathing and blinking are automatic.
+- Bow: blend `POSE.nishana` to `POSE.dhanush` with `side: 1`, then call `bowPose(pose, t, {glow, arrow, pull})` after the lit character; the hands set the draw. `teer(x, y, scale, t, glow)` is the arrow alone, for flight.
 - `chakra(x, y, scale, t, alpha)`; `tip(pose.aR, 1)` gives the raised fingertip.
 - Always draw `krishnaShadow(pose)` first, then `lit(() => krishna({...}))`, and `grade(w, h)` last.
 
 ## Making a video
-1. Copy the folder. In `film.js` set `DUR`, `CUT` (shot start times) and write one block per shot. Good sizes: full body zoom 0.55 at y 830, bust 1.4 at y -140, eyes 2.9 at y -205.
+1. Copy the folder. In `film.js` set `DUR`, `CUT` (shot start times) and write one block per shot. Good sizes: full body zoom 0.56 at y 810, bust 1.7 at y -110, eyes 3.8 at y -130. `back(t, zoom, x, y, field, sky | skyV | skyD, speed)`, `drift` (smoke), `speed` (wind lines), `embers`, `petals`, `flash`, `shake` are ready in `film.js`.
 2. `node render.js <dir> stills 0.5,2,4` and look at every shot; show the user before the full render.
 3. `node render.js <dir> 30 <from> <to>` makes frames; run four ranges at once, then join with ffmpeg (`build.sh` shows how; its sound step needs the `brahmand-skill` folder in `BK`).
 4. `node render.js <dir> sheet` and `node render.js <dir> parts` export the sheet and transparent PNGs.
