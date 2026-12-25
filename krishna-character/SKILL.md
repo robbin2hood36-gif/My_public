@@ -52,6 +52,14 @@ How it works:
 - Moving camera: `drishya(..., {cam:[x,y,zoom], orb})`; `orb` swings the background, ground and people round him.
 - Pressing sounds: `boom` + `hit` at the landing and at the press, `dhol` during the lift, `conch` when it is up.
 
+## 2.5D anime depth: `gehrai.js`
+The user wants the 2.5D anime look: flat painted layers in real depth, and a camera that moves past them. Use it in every new scene. The depth comes from the world and the camera; the face and body are never warped.
+- `orb` in `drishya` swings the camera round him (about -.6 to .6). Give every shot a slow swing, e.g. `orb:lerp(-.5,.36,ss(u))`, and let the push-in or pull-back run at the same time.
+- The hill turns like a round body (`parvat3`), and stands behind him, so it moves less than he does. When it is lifted and the camera is lower, `chhat` shows its underside in 8 rock slices.
+- `fg:{z, L:[[kind,x,y,size,near,mirror]]}` puts blurred things close to the lens: `daal` (branch, top corners), `ghas` (grass) and `pathar` (rock) at the bottom. x, y = place on screen when the zoom is `z`; `near` 1 to 2 = how fast it flies past. Keep them in the corners, never over the face, mor pankh or hands (none at all in face close-ups).
+- Soft focus on far layers comes by itself in close shots (`dof` in pixels to change it). `kohra` = mist bands, `kiran` = light shafts through the gap, `boond` = big drops near the lens.
+- For a new place, sort it into sky, far country, main thing, ground, character, near things, and move each by its depth: `zAt(zoom, depth)` gives the zoom of a layer `depth` units behind him.
+
 ## Two outfits
 - **Vraj (main):** pass `fit:'vraj'`. No armour; use it for every peaceful, devotional or childhood-land scene.
 - **Yuddh:** leave `fit` out. Lotus kavach, bow, chakra.
