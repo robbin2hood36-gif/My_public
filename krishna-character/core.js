@@ -34,8 +34,19 @@ const poly=(P,col,al=1)=>{g.save();g.globalAlpha*=al;g.fillStyle=col;trace(P);g.
 // ---- painterly helpers: soft shadow, soft light, brush dabs, sketchy double outline
 let PX=1; // pixels per unit of the sprite being painted (blur is measured in pixels)
 const wob=(P,a,s)=>P.map((p,i)=>[p[0]+a*Math.sin(i*.11+s)+a*.5*Math.sin(i*.31+s*2),p[1]+a*Math.cos(i*.13+s*1.7)]);
-function soft(P,dx,dy,b,col,al=1){g.save();trace(P);g.clip();g.filter=`blur(${b*PX}px)`;g.globalAlpha*=al;g.fillStyle=col;g.beginPath();g.rect(-4000,-4000,8000,8000);g.moveTo(P[0][0]+dx,P[0][1]+dy);for(const q of P)g.lineTo(q[0]+dx,q[1]+dy);g.closePath();g.fill('evenodd');g.restore()}
-function blob(P,b,col,al=1){g.save();g.filter=`blur(${b*PX}px)`;poly(P,col,al);g.restore()}
+// ---- CRAFT look: the same shapes and colours, but shaded by hand: pencil hatching in the shadows, rough pencil edge, paper under the paint
+let HA=1; // amount of hatching (small on the face)
+let CRAFT=location.hash.includes('smooth')?0:1;
+const DARK={},isDark=c=>DARK[c]??(DARK[c]=c[0]==='#'&&c.length===7&&(parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11)<92);
+// pencil hatching tile, 220 units, seamless
+const HTC={};function hatchOf(col,a=.1){const key=col+a;if(!HTC[key]){const n=220,R=2;HTC[key]=on(mk(n*R,n*R),()=>{g.scale(R,R);g.lineCap='round';for(let i=0;i<118;i++){const x=rnd(i*3+1)*n,y=rnd(i*5+2)*n,L=30+62*rnd(i*7+3),w=1.5+1.9*rnd(i*11+4),b=a+(rnd(i*13)-.5)*.1;for(const X of[-n,0,n])for(const Y of[-n,0,n]){g.globalAlpha=.55+.45*rnd(i*17);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x+X,y+Y);g.quadraticCurveTo(x+X+Math.sin(b)*L*.5+3*(rnd(i)-.5),y+Y+L*.5,x+X+Math.sin(b)*L,y+Y+Math.cos(b)*L);g.stroke()}}})}
+  const p=g.createPattern(HTC[key],'repeat');p.setTransform(new DOMMatrix().scale(.5));return p}
+const offRect=(P,dx,dy)=>{g.beginPath();g.rect(-4000,-4000,8000,8000);g.moveTo(P[0][0]+dx,P[0][1]+dy);for(const q of P)g.lineTo(q[0]+dx,q[1]+dy);g.closePath()};
+function soft(P,dx,dy,b,col,al=1){const h=CRAFT&&b>4.5&&isDark(col);g.save();trace(P);g.clip();g.save();g.filter=`blur(${b*PX*(h?.75:1)}px)`;g.globalAlpha*=al*(h?.6:1);g.fillStyle=col;offRect(P,dx,dy);g.fill('evenodd');g.restore();
+  if(h){const a=g.globalAlpha;g.fillStyle=hatchOf(col);[[1.3,.8],[2.5,.6]].forEach(([q,u])=>{g.globalAlpha=a*al*u*HA;offRect(P,dx*q,dy*q);g.fill('evenodd')})}g.restore()}
+function blob(P,b,col,al=1){const h=CRAFT&&HA>0&&b>5.6&&isDark(col);g.save();g.filter=`blur(${b*PX*(h?.8:CRAFT&&b>4?.72:1)}px)`;poly(P,col,al*(h?.55:1));g.restore();if(h){g.save();g.globalAlpha*=Math.min(1,al*1.15)*HA;g.fillStyle=hatchOf(col,.1);trace(P);g.fill();g.restore()}}
+// rough pencil edge, baked once into every painted part
+function rough(c){if(!CRAFT)return c;const d=mk(c.width,c.height),x=d.getContext('2d');x.filter='url(#rough)';x.drawImage(c,0,0);return d}
 function sketch(P,w=7,s=1,col=INK){ink(wob(P,1.3,s),1,w*.74,col,.62);ink(wob(P,3.2,s+4),1,w*.26,col,.8,.75)}
 function dabs(P,a,b,n,s=1,dir=1.2,al=.1){const[x0,y0,x1,y1]=box(P);for(let i=0;i<n;i++){const x=lerp(x0,x1,rnd(i*3+s)),y=lerp(y0,y1,rnd(i*5+s+.3)),L=30+90*rnd(i+s*7),d=dir+(rnd(i+s*9)-.5)*.6;ink([[x,y],[x+Math.cos(d)*L*.5+4,y+Math.sin(d)*L*.5],[x+Math.cos(d)*L,y+Math.sin(d)*L]],1,5+12*rnd(i+s*11),i%2?a:b,1,al)}}
 // M = {t,b: top/bottom colour, s: shadow, l: light}

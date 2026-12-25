@@ -1,11 +1,15 @@
 // pictures that are painted only when first used
 function lazy(n,f){let v;Object.defineProperty(window,n,{configurable:true,get(){if(!v){const o=g;v=f();g=o}return v}})}
+// paper: fibres and tooth, multiplied into the character and fixed to it
+const paper=on(mk(768,768),()=>{const n=768;g.fillStyle='#fff';g.fillRect(0,0,n,n);const d=g.getImageData(0,0,n,n);let r=11;const R=()=>{r=(r*16807)%2147483647;return r/2147483647},T=new Float32Array(n*n);for(let i=0;i<n*n;i++)T[i]=R();
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=T[y*n+x],b=T[((y+1)%n)*n+x],c=T[y*n+(x+1)%n],e=T[(y>>2)*n+(x>>2)],f=(a+b+c)/3*.6+e*.4,q=255-52*Math.max(0,f-.42)*1.7,i=(y*n+x)*4;d.data[i]=q;d.data[i+1]=q-1;d.data[i+2]=q+1}g.putImageData(d,0,0);
+  g.lineCap='round';for(let i=0;i<1500;i++){const x=rnd(i*3)*n,y=rnd(i*5+1)*n,L=8+26*rnd(i*7),b=(rnd(i*19)-.5)*1.1+(i%4?0:1.4);g.strokeStyle=i%3?'#2a1c30':'#fff';g.globalAlpha=.05+.09*rnd(i*11);g.lineWidth=.6+1.1*rnd(i*13);for(const X of[0,-n])for(const Y of[0,-n]){g.beginPath();g.moveTo(x+X,y+Y);g.lineTo(x+X+Math.cos(b)*L,y+Y+Math.sin(b)*L);g.stroke()}}});
 // lighting: draws the character into a buffer and gives it the warm cinematic light of the film
 var B1=mk(8,8),B2=mk(8,8);
 function lit(draw,o={}){const w=g.canvas.width,h=g.canvas.height,m=g.getTransform();[B1,B2].forEach(b=>{b.width=w;b.height=h});on(B1,()=>{g.setTransform(m);draw()});
   const k=o.k??1,fy=o.floor??h; // floor: screen y where the shadow is deepest
   on(B2,()=>{g.drawImage(B1,0,0);g.globalCompositeOperation='multiply';g.fillStyle=lg(0,h*.1,0,fy,[0,o.top||'#FFE2C0'],[.45,o.mid||'#E6A184'],[1,o.low||'#5B3A5E']);g.fillRect(0,0,w,h);
-    g.globalCompositeOperation='soft-light';g.fillStyle=lg(w,0,0,h,[0,o.key||'rgba(255,170,70,.85)'],[.6,'rgba(160,80,90,.25)'],[1,'rgba(40,20,70,.6)']);g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';g.drawImage(B1,0,0)});
+    g.globalCompositeOperation='soft-light';g.fillStyle=lg(w,0,0,h,[0,o.key||'rgba(255,170,70,.85)'],[.6,'rgba(160,80,90,.25)'],[1,'rgba(40,20,70,.6)']);g.fillRect(0,0,w,h);if(CRAFT){g.globalCompositeOperation='soft-light';g.fillStyle='rgba(255,236,220,.3)';g.fillRect(0,0,w,h);const p=g.createPattern(paper,'repeat'),z=Math.hypot(m.a,m.b);p.setTransform(new DOMMatrix([m.a,m.b,m.c,m.d,m.e,m.f]).scale(Math.max(.9,Math.min(1.5,.75/z))));g.globalCompositeOperation='multiply';g.globalAlpha=1;g.fillStyle=p;g.fillRect(0,0,w,h);g.globalAlpha=1}g.globalCompositeOperation='destination-in';g.drawImage(B1,0,0)});
   g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha*=k;g.drawImage(B2,0,0);g.restore();
   on(B2,()=>{g.clearRect(0,0,w,h);g.drawImage(B1,0,0);g.globalCompositeOperation='source-in';g.fillStyle=o.rim||'#FF9A48';g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-out';const d=o.rimW||5;g.drawImage(B1,-d,d*1.2);g.clearRect(w-d-1,0,d+2,h);g.clearRect(0,0,w,d*1.2+1)});
   g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=.42;g.drawImage(B2,0,0);g.restore()}

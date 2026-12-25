@@ -19,6 +19,7 @@ window.FINAL={
  chehra:()=>faceOption(5,0),
  sharir:()=>card(1800,2300,1.6,1.2,-235,{pose:{...POSE.khada,aR:[.3,.26,0],aL:[.3,.34,0]}}),
  bansuri:()=>card(1500,2300,2.2,.655,-880,{pose:POSE.bansuri,e:'leen',sh:1,tree:1,pet:1}),
+ soch:()=>card(1800,2200,1.6,1.15,-300,{pose:POSE.soch,e:'manohar'}),
  haath:()=>card(1500,1500,2.2,1.55,60-90,{pose:POSE.bansuri,e:'leen'}),
  abhay:()=>card(1800,2200,1.6,1.15,-300,{pose:POSE.abhay,e:'muskaan'}),
  jawline:()=>{const w=900,h=1100,C=mk(w*3,h);[-4.7,0,4.7].forEach((j,i)=>{cv.width=w;cv.height=h;g=cv.getContext('2d');const c=mk(w,h);on(c,()=>tat(1.2,w,h,1.5,520,900,{tree:false,lotus:false,bank:false}));g.filter='blur(9px)';g.drawImage(c,-20,-20,w+40,h+40);g.filter='none';g.save();g.translate(w/2,h/2);g.scale(2.45,2.45);g.translate(0,92);lit(()=>krishna({fit:'vraj',z:2.4,wind:.6,t:1.2,blink:false,exp:EXP.manohar,look:{...LOOK,jaw:j}}),{top:'#FFF4E6',mid:'#F8D2BA',low:'#A48CBC',key:'rgba(255,196,120,.6)',rim:'#FFD09A',rimW:7,floor:h*1.6});g.restore();grade(w,h,{bloom:.2,vig:'#6a5068'});label(['पहले (पतली)','अब (बीच की)','बाद वाली (चौड़ी)'][i],60,1035,58,{box:1});C.getContext('2d').drawImage(cv,i*w,0)});cv.width=w*3;cv.height=h;g=cv.getContext('2d');g.drawImage(C,0,0)}};

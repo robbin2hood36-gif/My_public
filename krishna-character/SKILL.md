@@ -1,10 +1,23 @@
 ---
 name: krishna-character
-description: "Animate the user's own Shri Krishna character (mor-pankh, pitambar, vaijayanti garland, flute on the Yamuna bank, or lotus kavach for battle; lean muscular manga-hero body, anime-mythic painted look, manga panels) in vertical 1080x1920 shorts. Use when the user asks for a video, scene, pose, expression, thumbnail or picture with 'mera Krishna', 'Krishna character', 'kamal kavach wala', 'Yamuna wala Krishna', 'bansuri', 'manga page', or says 'isi character se video'."
+description: "Animate the user's own Shri Krishna character (mor-pankh, pitambar, vaijayanti garland, flute on the Yamuna bank, or lotus kavach for battle; lean muscular manga-hero body, hand-made pencil craft look on paper, manga panels) in vertical 1080x1920 shorts. Use when the user asks for a video, scene, pose, expression, thumbnail or picture with 'mera Krishna', 'Krishna character', 'kamal kavach wala', 'Yamuna wala Krishna', 'bansuri', 'manga page', or says 'isi character se video'."
 ---
 # Krishna character
 
 Reply in Hinglish. The design is locked: look at `krishna-sheet-vraj.png` (main look) and `krishna-sheet.png` (battle look) first. Change shapes, colours or ornaments in `krishna.js` only when the user asks. This is an original design; never copy another creator's frames, names or watermark. Keep it respectful: no gore, no mocking faces.
+
+## Craft look (the user's chosen look)
+Hand-made: pencil hatching in the shadows, rough pencil outline, paper tooth under the paint. It is on by default (`CRAFT` in `core.js`); add `smooth` to the page hash to switch it off. Body, face and colours stay the same in both. `HA` sets how strong the hatching is; keep it near .14 on the face, otherwise the chin looks bearded. Use `lit()` for every character drawing, it lays the paper on.
+
+## Easy story kit: `kahani.js`
+Use this first for a new story. The style is: few shots of 2 to 4 seconds, one slow zoom each, breathing, a head tilt, a change of expression, one clear prop, a chalk sign for a thought.
+- `jagah(name,t,w,h,{z,blur,bolt,lift,...})` draws the place: `'toofan'` (stormy village with Govardhan), `'saaf'` (clear sky), `'yamuna'`.
+- `patra(t,u,{shot,zoom:[a,b],pose,exp,x,y})` draws Krishna. `shot`: `door, poora, aadha, chehra`. `patraAt(t,x,y,z,{pose})` puts a small figure with its feet at a point.
+- `sanket(name,t,from,to,x,y,size)` is the chalk sign: `prashna, varsha, parvat, deep`. Add a new one as a few strokes.
+- `varsha` (rain), `bijli` / `vajra` (lightning), `gov`, `hut`, `gai`, `deepak`.
+- Poses `POSE.soch` (thinking), `POSE.uthaye` (Govardhan on the little finger).
+- `govFrame` is the finished 16 s example: copy it, change `CG` (shot starts) and one line per shot. Add its hash name at the bottom, a cues file, and a line in `build.sh`.
+- `FILM=govardhan node render.js <dir> stills 1,4,8` to check, `./build.sh govardhan` for the film.
 
 ## Two outfits
 - **Vraj (main):** pass `fit:'vraj'`. No armour; use it for every peaceful, devotional or childhood-land scene.
