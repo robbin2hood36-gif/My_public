@@ -19,6 +19,7 @@ window.FINAL={
  chehra:()=>faceOption(5,0),
  sharir:()=>card(1800,2300,1.6,1.2,-235,{pose:{...POSE.khada,aR:[.3,.26,0],aL:[.3,.34,0]}}),
  bansuri:()=>card(1500,2300,2.2,.655,-880,{pose:POSE.bansuri,e:'leen',sh:1,tree:1,pet:1}),
+ kadam:()=>kadamSheet(),
  soch:()=>card(1800,2200,1.6,1.15,-300,{pose:POSE.soch,e:'manohar'}),
  haath:()=>card(1500,1500,2.2,1.55,60-90,{pose:POSE.bansuri,e:'leen'}),
  abhay:()=>card(1800,2200,1.6,1.15,-300,{pose:POSE.abhay,e:'muskaan'}),

@@ -1,6 +1,6 @@
 ---
 name: krishna-character
-description: "Animate the user's own Shri Krishna character (mor-pankh, pitambar, vaijayanti garland, flute on the Yamuna bank, or lotus kavach for battle; lean muscular manga-hero body, smooth anime-mythic painted look, manga panels) in vertical 1080x1920 shorts. Use when the user asks for a video, scene, pose, expression, thumbnail or picture with 'mera Krishna', 'Krishna character', 'kamal kavach wala', 'Yamuna wala Krishna', 'bansuri', 'manga page', or says 'isi character se video'."
+description: "Animate the user's own Shri Krishna character (mor-pankh, pitambar, vaijayanti garland, flute on the Yamuna bank, or lotus kavach for battle; lean muscular manga-hero body, smooth anime-mythic painted look, manga panels) in vertical 1080x1920 shorts. Use when the user asks for a video, scene, pose, expression, thumbnail or picture with 'mera Krishna', 'Krishna character', 'kamal kavach wala', 'Yamuna wala Krishna', 'bansuri', 'manga page', 'Govardhan uthana', 'step by step uthana', 'ghutne par baithna', or says 'isi character se video'."
 ---
 # Krishna character
 
@@ -16,8 +16,34 @@ Use this first for a new story. The style is: few shots of 2 to 4 seconds, one s
 - `sanket(name,t,from,to,x,y,size)` is the chalk sign: `prashna, varsha, parvat, deep`. Add a new one as a few strokes.
 - `varsha` (rain), `bijli` / `vajra` (lightning), `gov`, `hut`, `gai`, `deepak`.
 - Poses `POSE.soch` (thinking), `POSE.uthaye` (Govardhan on the little finger).
-- `govFrame` is the finished 16 s example: copy it, change `CG` (shot starts) and one line per shot. Add its hash name at the bottom, a cues file, and a line in `build.sh`.
+- `govFrame` in `kahani.js` is a short 16 s example (hash `#sochna`): copy it, change `CG` (shot starts) and one line per shot.
 - `FILM=govardhan node render.js <dir> stills 1,4,8` to check, `./build.sh govardhan` for the film.
+
+## Lifting something heavy, step by step: `uthana.js`
+The user wants a lift to feel real, like the cartoons of their childhood: never let a heavy thing just float up. Always play the steps in this order (picture: `krishna-kadam.png`):
+1. `khada` stands in front of it and looks up (2 s)
+2. `jhuk` bends, hips go down first (about 1 s)
+3. `veer` lands on one knee in the superhero pose, other arm thrown back: thud, small camera shake, dust ring `dhool` (0.5 s, then hold 2 s)
+4. `dabana` presses the ground with the little finger (kani ungli): close-up, glowing cracks `daraar`, pebbles rise (2.5 s)
+5. face close-up: eyes closed, open, effort (`EXP.zor`, `EXP.zorse`) (2 s)
+6. `zor`, `aadha`, `upar` the slow lift in separate efforts with a short pause after each; hill and body tremble, soil falls (`mitti`), the camera pulls back (7 s)
+7. `dharan` arm straight, the thing rests on the little finger; people run under it (`gwala`, `gau`)
+8. one moving shot: the camera swings a little and comes close; he lowers his eyes to the audience, smiles; closing words
+
+**Final choice of the user:** the whole lift is seen from the front, body and head straight, no turning of head or body. While lifting he must not stare at the camera: use `nazar` in `drishya` (1 = eyes and chin up to the hill, -1 = down to his hand, 0 = to the audience). `nazar` becomes 0 only after the hill is up and the camera has come close. A version seen from behind exists in `film-peeth.js` (`#peeth`), the user did not choose it: use it only when asked.
+
+How it works:
+- `QADAM` holds the steps as points: hips `y`, forward bend `f`, knees `kR kL`, ankles `nR nL`, finger tip `T`, finger direction `da`. Ground is y = 2300. `mudra(q)` turns a step into a pose, solving both arms and legs, so planted feet and the pressing finger never slide.
+- `qadam(t, [[0,'khada'],[1.35,'jhuk',.95],[2.15,'veer',.5]])` moves between steps: each row is `[time it is reached, step, seconds the move takes]`.
+- `drishya(t, q, {cam:[x,y,zoom], hill, hx, crack, fall, exp, back, front})` draws the whole scene. `oonch(q)` gives the hill height that rests exactly on the finger: always use it, so the hill and finger never separate.
+- To lift something else (a chariot, a rock, Shiv dhanush), keep `QADAM` and replace `parvat()` with the new object, with its lowest point at the finger.
+- For kneeling alone use only steps `khada, jhuk, veer`. For getting up again, play them backwards.
+- `uthanaFilm` is the finished 28.6 s film. `node render.js <dir> final kadam` draws the step sheet.
+- Back view: `krishna({fit:'vraj', back:true})`, drawn inside `g.scale(-1,1)` so the lifting hand stays his left hand in both views. In `drishya` use `peeth:1` and give `hx`, camera x and effects a minus sign.
+- Going from back to front: hide the change behind something that passes close to the lens (`ped(u)`, u from -1 to 1) while the camera moves sideways before and after.
+- Side face: `yaw:1`; a small head turn: `yaw` from 0 to .7.
+- Moving camera: `drishya(..., {cam:[x,y,zoom], orb})`; `orb` swings the background, ground and people round him.
+- Pressing sounds: `boom` + `hit` at the landing and at the press, `dhol` during the lift, `conch` when it is up.
 
 ## Two outfits
 - **Vraj (main):** pass `fit:'vraj'`. No armour; use it for every peaceful, devotional or childhood-land scene.

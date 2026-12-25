@@ -1,107 +1,223 @@
 {
-"duration": 16,
+"duration": 28.6,
 "cues": [
 {
 "type": "real",
 "kind": "storm",
 "a": 0,
-"g": 0.6,
-"b": 12.6
+"g": 0.5,
+"b": 21
 },
 {
 "type": "real",
 "kind": "rain_real",
 "a": 0,
-"g": 0.7,
-"b": 14.8
+"g": 0.6,
+"b": 23.6
 },
 {
 "type": "real",
 "kind": "thunder",
-"a": 0.7,
-"g": 0.9
+"a": 0.8,
+"g": 0.85
 },
 {
 "type": "real",
 "kind": "thunder",
-"a": 2.3,
-"g": 0.8
-},
-{
-"type": "real",
-"kind": "thunder",
-"a": 4.6,
+"a": 4.1,
 "g": 0.6
 },
 {
 "type": "real",
 "kind": "thunder",
-"a": 10.0,
+"a": 12.7,
 "g": 0.7
 },
 {
 "type": "real",
+"kind": "thunder",
+"a": 16.5,
+"g": 0.5
+},
+{
+"type": "real",
 "kind": "tanpura",
-"a": 5.0,
-"g": 0.7,
-"b": 16
+"a": 3,
+"g": 0.65,
+"b": 28.6
 },
 {
 "type": "real",
 "kind": "bansuri_low",
-"a": 5.6,
-"g": 0.95,
-"b": 9.5
+"a": 3.2,
+"g": 0.8,
+"b": 7.0
 },
 {
 "type": "real",
-"kind": "bell",
-"a": 8.0,
-"g": 0.6
-},
-{
-"type": "real",
-"kind": "riser_real",
-"a": 9.0,
+"kind": "whoosh",
+"a": 6.0,
 "g": 0.5
 },
 {
 "type": "real",
 "kind": "boom",
-"a": 9.75,
-"g": 0.8
+"a": 7.52,
+"g": 0.95
 },
 {
 "type": "real",
-"kind": "conch",
-"a": 11.6,
-"g": 0.75,
-"b": 14.4
+"kind": "hit",
+"a": 7.52,
+"g": 0.7
 },
 {
 "type": "real",
-"kind": "bansuri",
-"a": 12.7,
-"g": 1.15,
-"b": 15.9
-},
-{
-"type": "real",
-"kind": "gong_real",
-"a": 14.0,
+"kind": "swish",
+"a": 6.9,
 "g": 0.4
 },
 {
 "type": "real",
-"kind": "swish",
-"a": 5.8,
+"kind": "clack",
+"a": 7.7,
+"g": 0.4
+},
+{
+"type": "real",
+"kind": "hit",
+"a": 10.84,
+"g": 0.7
+},
+{
+"type": "real",
+"kind": "boom",
+"a": 10.86,
+"g": 0.55
+},
+{
+"type": "real",
+"kind": "riser_real",
+"a": 11.6,
+"g": 0.6
+},
+{
+"type": "real",
+"kind": "clack",
+"a": 11.2,
+"g": 0.4
+},
+{
+"type": "real",
+"kind": "clack",
+"a": 11.7,
+"g": 0.45
+},
+{
+"type": "real",
+"kind": "clack",
+"a": 12.1,
+"g": 0.4
+},
+{
+"type": "real",
+"kind": "boom",
+"a": 15.6,
+"g": 0.85
+},
+{
+"type": "real",
+"kind": "clack",
+"a": 15.9,
+"g": 0.45
+},
+{
+"type": "real",
+"kind": "dhol",
+"a": 15.9,
+"g": 0.7,
+"b": 21.3
+},
+{
+"type": "real",
+"kind": "whoosh",
+"a": 16.0,
 "g": 0.35
 },
 {
 "type": "real",
-"kind": "swish",
-"a": 6.8,
+"kind": "clack",
+"a": 17.0,
+"g": 0.4
+},
+{
+"type": "real",
+"kind": "whoosh",
+"a": 17.7,
 "g": 0.35
+},
+{
+"type": "real",
+"kind": "clack",
+"a": 18.4,
+"g": 0.4
+},
+{
+"type": "real",
+"kind": "whoosh",
+"a": 19.3,
+"g": 0.4
+},
+{
+"type": "real",
+"kind": "riser_real",
+"a": 18.6,
+"g": 0.45
+},
+{
+"type": "real",
+"kind": "boom",
+"a": 21.2,
+"g": 0.7
+},
+{
+"type": "real",
+"kind": "conch",
+"a": 21.4,
+"g": 0.8,
+"b": 24.6
+},
+{
+"type": "real",
+"kind": "ghungroo",
+"a": 22.0,
+"g": 0.4,
+"b": 23.8
+},
+{
+"type": "real",
+"kind": "bell",
+"a": 22.8,
+"g": 0.5
+},
+{
+"type": "real",
+"kind": "bansuri",
+"a": 24.6,
+"g": 1.1,
+"b": 28.5
+},
+{
+"type": "real",
+"kind": "gong_real",
+"a": 26.3,
+"g": 0.35
+},
+{
+"type": "real",
+"kind": "whoosh",
+"a": 23.6,
+"g": 0.4
 }
 ]
 }

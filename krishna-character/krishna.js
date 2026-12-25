@@ -319,32 +319,36 @@ function tip(P,s,L=217){let x=0,y=0,a=0;const go=(r,l)=>{a-=r;x+=Math.sin(-a)*l;
 function krishnaShadow(p){two(s=>{const q=s>0?p.lR:p.lL,x=(p.hip||0)+s*(116+680*Math.sin(q[0])+606*Math.sin(q[0]-q[1])),y=905+680*Math.cos(q[0])+606*Math.cos(q[0]-q[1])+118;g.save();g.translate(x,y);g.scale(1,.17);g.fillStyle=rg(0,0,230,[0,'rgba(20,6,16,.75)'],[.5,'rgba(20,6,16,.4)'],[1,'rgba(20,6,16,0)']);g.fillRect(-230,-230,460,460);g.restore()});}
 const HS=.8;
 function krishna(o){ // o: {t, exp, pose, turn, head, wind, z}
-  const t=o.t||0,e={...o.exp,t,z:o.z||1,turn:o.turn||0},p=o.pose||POSE.khada,b=Math.sin(t*1.55),W=o.wind??1,up=f=>{g.save();g.translate((p.hip||0),860);g.rotate(p.lean||0);g.translate(0,-860);f();g.restore()};
+  const t=o.t||0,e={...o.exp,t,z:o.z||1,turn:o.turn||0},p=o.pose||POSE.khada,mud=o.yaw??p.yaw??0,SD=o.side||mud>=.72,BK=o.back&&o.fit==='vraj',D=p.low,dy=D?D.y:0,fo=D?D.f:1,b=D?0:Math.sin(t*1.55),W=o.wind??1,up=f=>{g.save();g.translate((p.hip||0),860+dy);g.rotate(p.lean||0);g.scale(1,fo);g.translate(0,-860);f();g.restore()};
   const bl=((t+.6)%3.7),blink=bl<.16?Math.abs(bl-.08)/.08:1;if(o.blink!==false){e.eyeL*=blink;e.eyeR*=blink}
   const V=o.fit==='vraj',N=n=>V&&SPR['v_'+n]?'v_'+n:n;
   // pitambar flying behind
-  g.save();g.translate(p.hip||0,0);if(V)uttariyaBack(t,W);else{
+  g.save();g.translate(p.hip||0,dy);if(D){g.translate(0,860);g.rotate(p.lean||0);g.scale(1,fo);g.translate(0,-860)}if(V)uttariyaBack(t,W);else{
   cloth([[-150,150],[-330,300],[-450,620],[-430,980],[-560,1330]],150,t,0,MT.cloth,{amt:W});cloth([[150,150],[330,280],[470,560],[520,900],[680,1200]],150,t,2.2,MT.cloth,{amt:W})}
-  const head=f=>{g.save();g.translate(0,66-5*b);g.rotate((p.head||0)+(o.head||0)+.008*Math.sin(t*.9));g.scale(HS,HS);g.translate(0,-40);f();g.restore()};
-  g.restore();if(!o.side)up(()=>head(()=>LOCKS_BACK.forEach((L,i)=>lock(L,i?130:270,t,i*1.3,{amt:W}))));
+  const head=f=>{g.save();g.translate(0,66-5*b);g.scale(1,1/fo);g.rotate((p.head||0)+(o.head||0)+.008*Math.sin(t*.9));g.scale(HS*(o.hsx||1),HS);g.translate(0,-40);f();g.restore()};
+  g.restore();if(!SD&&!BK)up(()=>head(()=>LOCKS_BACK.forEach((L,i)=>lock(L,i?130:270,t,i*1.3,{amt:W}))));
   const leg=(s,f)=>{const q=s>0?p.lR:p.lL;g.save();g.translate(p.hip||0,0);g.scale(s,1);g.translate(96,905);g.rotate(-q[0]);f(q);g.restore()};
-  two(s=>leg(s,q=>{g.translate(12,680);g.rotate(q[1]);g.save();g.translate(0,606);g.rotate((q[0]-q[1])*.8);put('foot');g.restore();put(N('shin'))}));
+  // bent legs: every knee and ankle is a point on the ground plan, so planted feet never slide
+  if(D){const bone=(s,f)=>{const K=s>0?D.kR:D.kL,A=s>0?D.nR:D.nL,H=[(p.hip||0)+s*96,905+dy];f(H,K,A)},mod=(s,H,K,A)=>ss(cl((Math.abs(Math.atan2(s*(K[0]-H[0]),K[1]-H[1])-Math.atan2(s*(A[0]-K[0]),A[1]-K[1]))-.16)*8)),part=(s,a,b,L,x,n,low)=>{g.save();g.translate(a[0],a[1]);g.scale(s,1);g.rotate(-Math.atan2(s*(b[0]-a[0]),b[1]-a[1]));g.scale(1,Math.hypot(b[0]-a[0],b[1]-a[1])/L);g.translate(x,0);if(low){g.beginPath();g.rect(-300,440,600,460);g.clip()}put(n);g.restore()};
+    [1,-1].forEach(s=>bone(s,(H,K,A)=>{g.save();g.translate(A[0],A[1]);g.scale(s,s>0?D.ft:1);put(BK?'v_footB':'foot');g.restore();part(s,K,A,606,0,N('shin'),V&&mod(s,H,K,A)>=1)}));[1,-1].forEach(s=>bone(s,(H,K,A)=>{const v=mod(s,H,K,A);if(v<1)part(s,H,K,680,-8,N('thigh'));if(v>0&&V)taang(s,H,K,A,v)}))}else{
+  two(s=>leg(s,q=>{g.translate(12,680);g.rotate(q[1]);g.save();g.translate(0,606);g.rotate((q[0]-q[1])*.8);put(BK?'v_footB':'foot');g.restore();put(N('shin'))}));
   // thigh cloth again over the greaves, then the front pleats
-  two(s=>leg(s,()=>put(N('thigh'))));g.save();g.translate(p.hip||0,0);
-  if(V)kachhani(t,W);else two(s=>cloth([[s*120,850],[s*190,1010],[s*206,1180],[s*250,1340]],84,t,2.6+s,V?MT.saf:MT.red,{amt:W*.7}));if(!V)cloth([[-26,860],[-40,1060],[-30,1300],[-52,1560]],150,t,.6,MT.red,{amt:W*.7});if(V)cloth([[10,850],[16,1120],[6,1480],[14,1960]],150,t,1.7,MT.pit,{amt:W*.5,zari:1});else cloth([[34,860],[44,1080],[36,1300],[66,1440]],112,t,1.7,MT.cloth,{amt:W*.7});
-  g.save();g.translate(0,860);g.rotate(p.lean||0);g.scale(1+.004*b,1+.006*b);g.translate(0,-860);put(N('torso'));g.restore();put(N('belt'));g.restore();
+  two(s=>leg(s,()=>put(N('thigh'))));}
+  g.save();g.translate(p.hip||0,dy);if(D){g.save();g.translate(0,850);g.scale(D.sk[0],D.sk[1]);g.translate(0,-850)}
+  if(V)kachhani(t,W);else two(s=>cloth([[s*120,850],[s*190,1010],[s*206,1180],[s*250,1340]],84,t,2.6+s,V?MT.saf:MT.red,{amt:W*.7}));if(!V)cloth([[-26,860],[-40,1060],[-30,1300],[-52,1560]],150,t,.6,MT.red,{amt:W*.7});if(V)BK?cloth([[4,850],[10,1000],[2,1240],[8,1560]],118,t,1.7,MT.pit,{amt:W*.4}):cloth([[10,850],[16,1120],[6,1480],[14,1960]],150,t,1.7,MT.pit,{amt:W*.5,zari:1});else cloth([[34,860],[44,1080],[36,1300],[66,1440]],112,t,1.7,MT.cloth,{amt:W*.7});
+  if(D)g.restore();g.save();g.translate(0,860);g.rotate(p.lean||0);g.scale(1+.004*b,(1+.006*b)*fo);g.translate(0,-860);put(BK?'v_torsoB':N('torso'));g.restore();put(BK?'v_beltB':N('belt'));g.restore();
   up(()=>{
-  g.save();g.translate(0,-4*b);put(N('neck'));put(N('collar'));g.restore();let after=[];
-  two(s=>{const A=s>0?p.aR:p.aL,h=s>0?p.hR:p.hL,sc=(s>0?p.sR:p.sL)||[1,1],R=armPic(V?'v':'k',A,sc);g.save();g.translate(0,-4*b);g.scale(s,1);g.translate(252,188);g.rotate(-.012*b);
-    const hand=()=>{if(V)R.at(1,.90,()=>put('v_kada'));else R.at(1,0,()=>{g.scale(1,sc[1]);put('bracer')});R.at(1,1,()=>{g.rotate(-A[2]);g.scale(1.1,1.1);put('h_'+(h==='play'?(Math.sin(t*(s>0?7.3:5.1)+s)>.1?'playA':'playB'):h))})},pl=()=>{if(V)return;g.save();g.rotate(-Math.min(A[0],1.5)*.55);g.scale(.98,.98);put('pauldron');g.restore()};
+  g.save();g.translate(0,-4*b);if(BK)put('v_neckB');else if(SD&&V){g.save();g.beginPath();[[-400,-400],[0,-400],[44,6],[400,14],[400,600],[-400,600]].forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.clip();put(N('neck'));g.restore()}else put(N('neck'));if(!BK)put(N('collar'));g.restore();let after=[];
+  two(s=>{const A=s>0?p.aR:p.aL,h=s>0?p.hR:p.hL,sc=(s>0?p.sR:p.sL)||[1,1],R=armPic(V?'v':'k',A,sc);g.save();g.translate(0,-4*b);g.scale(s,1);g.translate(252,188);g.scale(1,1/fo);g.rotate(-.012*b);
+    const hand=()=>{if(V)R.at(1,.90,()=>put('v_kada'));else R.at(1,0,()=>{g.scale(1,sc[1]);put('bracer')});R.at(1,1,()=>{g.rotate(-A[2]);g.scale(1.1,1.1);put('h_'+(BK&&h==='kani'?'kaniB':h==='play'?(Math.sin(t*(s>0?7.3:5.1)+s)>.1?'playA':'playB'):h))})},pl=()=>{if(V)return;g.save();g.rotate(-Math.min(A[0],1.5)*.55);g.scale(.98,.98);put('pauldron');g.restore()};
     R.full();if(!V||sc[0]>.7)R.at(0,V?.53:.71,()=>put(V?'v_band':'band'));
     if(p.flute||p.front===s){const M=g.getTransform();after.push(()=>{g.save();g.setTransform(M);R.fore();hand();g.restore()})}else if(A[1]>2.5){pl();R.fore();hand()}else{hand();pl()}
     g.restore()});
-  if(V){g.save();g.translate(0,-4*b);vanmala(t,W,p);g.restore();uttariyaFront(t,W)}
-  if(o.side)head(()=>sideHead(t,W,e));else head(()=>{const T=(o.turn||0)*9;const K=o.look||LOOK;e.look=K;put(faceName(K.jaw));drawFace(e);
+  if(V){g.save();g.translate(0,-4*b);vanmala(t,W,p,BK);g.restore();uttariyaFront(t,W)}
+  if(BK)head(()=>peethSir(t,W,D?D.look||0:0));else if(SD)head(()=>{if(V){g.scale(o.side?1:lerp(.86,1,ss((mud-.72)/.28)),1);sideHeadV(t,W,e)}else sideHead(t,W,e)});else head(()=>sirMod(mud/.72,o.tilt||0,()=>{const T=(o.turn||0)*9;const K=o.look||LOOK;e.look=K;put(faceName(K.jaw));drawFace(e);
     g.save();g.translate(T*.4,0);[2,3,0,1].forEach(i=>lock(LOCKS_FRONT[i],i<2?88:74,t,i*2+.5,{amt:W*.8}));two(s=>{g.save();g.translate(s*158,-150);g.scale(.8,.8);g.rotate(.09*Math.sin(t*2.2+s));put(N('kundal'));g.restore();});
     (K.mor===1?[[.34,.94,26]]:[[-.5,.66,-40],[.5,.66,40],[0,.9,0]]).forEach(([a,s,x],i)=>{g.save();g.translate(x,-540);g.rotate(a+.035*W*Math.sin(t*1.9+i*1.4));g.scale(s,s);put('feather');g.restore()});
-    put('hair');BANGS.forEach((L,i)=>lock(L,[26,18][i],t,i*1.9+3,{amt:W*.7,w:4.4}));if(K.curls)CURLS.forEach(([L,w],i)=>lock(L,w,t,i*1.3+1,{amt:W*.45,w:4.4}));put('mukut');if(V)two(s=>{g.save();g.translate(s*176,-206);g.scale(s*.86,.86);g.rotate(.05*Math.sin(t*1.7));put('karnikar');g.restore()});g.restore()});
+    put('hair');BANGS.forEach((L,i)=>lock(L,[26,18][i],t,i*1.9+3,{amt:W*.7,w:4.4}));if(K.curls)CURLS.forEach(([L,w],i)=>lock(L,w,t,i*1.3+1,{amt:W*.45,w:4.4}));put('mukut');if(V)two(s=>{g.save();g.translate(s*176,-206);g.scale(s*.86,.86);g.rotate(.05*Math.sin(t*1.7));put('karnikar');g.restore()});g.restore()}));
   if(p.flute){bansuri(t,p,(p.head||0)+(o.head||0)+.008*Math.sin(t*.9),b)}after.reverse().forEach(f=>f())
   });
 }

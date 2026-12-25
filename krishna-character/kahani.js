@@ -10,7 +10,7 @@ POSE.soch={aR:R.a,sR:R.s,aL:K.a,sL:K.s,hR:'fist',hL:'relax',front:1,lR:[.1,.02],
 // lifting Govardhan on the little finger
 POSE.uthaye={aR:[2.66,.3,-.02],aL:K.a,sL:K.s,hR:'kani',hL:'relax',lR:[.13,.04],lL:[.16,.05],lean:-.02,hip:-10,head:-.02}}
 const tipV=(P,s,L=190)=>{let x=0,y=0,a=0;[[P[0],410],[P[1],350],[P[2],L]].forEach(([r,l])=>{a+=r;x+=Math.sin(a)*l;y+=Math.cos(a)*l});return[s*(252+x),188+y]};
-EXP.chinta={...EXP.karuna,ly:.25};
+EXP.zor={eyeL:.58,eyeR:.58,smile:-.25,browIn:-.6,browOut:.15,glow:0};EXP.zorse={eyeL:.4,eyeR:.4,smile:-.35,open:.22,wide:.35,teeth:2,browIn:-.75,browOut:.2};EXP.upar={eyeL:.8,eyeR:.8,smile:.3,browIn:.2,browOut:.2,ly:-.45};EXP.chinta={...EXP.karuna,ly:.25};
 lazy('skyT',()=>makeSky(['#1C1D3C','#2C2A56','#4A4076','#75608E','#463C62','#17172C'],'#15152C','#8F80B8',41.7,{sun:.22,cut:.38,sx:.5,sy:.5}));
 lazy('skyS',()=>makeSky(['#34376A','#6A5A92','#B98098','#F2BE92','#E3A083','#5A4468'],'#4A3E6E','#FFD3AE',52.3,{sun:.8,cut:.47,sx:.55,sy:.46}));
 const GH={t:'#8DA45C',b:'#35563E',s:'#16262E',l:'#E4E39A',r:'#F3EBB0'},RK={t:'#8A6A62',b:'#4C3546',s:'#1E1430',l:'#DDAA88',r:'#F0C8A0'};
@@ -85,4 +85,4 @@ function govFrame(T){const w=1080,h=1920;g.setTransform(1,0,0,1,0,0);g.globalAlp
   grade(w,h,{bloom:.2,vig});flash(1-ss(k(T,0,.35)),'10,8,20');flash(ss(k(T,DG-.5,DG-.03)),'10,8,20')}
 // small figure whose feet stand at screen point x,y (origin = screen centre)
 function patraAt(t,x,y,z,o){g.save();g.translate(x,y);g.scale(z,z);g.translate(0,-2300);krishnaShadow(o.pose);lit(()=>krishna({fit:'vraj',z,t,wind:o.wind,pose:o.pose,exp:EXP.shaant}),{...RAAT,floor:2400,rimW:2});g.restore()}
-if(location.hash.startsWith('#govardhan'))window.renderFrame=govFrame;
+if(location.hash.startsWith('#sochna'))window.renderFrame=govFrame;
