@@ -1,0 +1,4 @@
+# usage: edit.sh out.mp4   (hd/s1..s5.mp4 -> captions + soundtrack)
+IN="";F="";for i in 1 2 3 4 5; do IN="$IN -i $([ -s hd/s${i}_lock.mp4 ] && echo hd/s${i}_lock.mp4 || echo hd/s$i.mp4) -loop 1 -framerate 24 -t 4 -i cap/c$i.png"; v=$(( (i-1)*2 )); c=$((v+1))
+F="$F[$v:v]trim=end_frame=96,setpts=PTS-STARTPTS,fps=24,format=yuv444p[v$i];[$c:v]format=rgba,fade=in:st=0.35:d=0.35:alpha=1,fade=out:st=3.6:d=0.3:alpha=1[c$i];[10:v]trim=start_frame=$(( (i-1)*96 )):end_frame=$(( i*96 )),setpts=PTS-STARTPTS,format=gbrp[d$i];[v$i]format=gbrp[g$i];[g$i][d$i]blend=all_mode=screen,format=yuv444p[b$i];[b$i][c$i]overlay=0:0:shortest=1,setsar=1[o$i];"; C="$C[o$i]"; done
+ffmpeg -v error -y $IN -i dust.mp4 -i /home/user/My_public/krishna-arjun-gita/soundtrack.wav -filter_complex "$F${C}concat=n=5:v=1:a=0,fade=in:st=0:d=0.35,fade=out:st=19.4:d=0.6,format=yuv420p[v]" -map "[v]" -map 11:a -t 20 -c:v libx264 -crf 17 -preset medium -r 24 -c:a aac -b:a 192k -movflags +faststart $1

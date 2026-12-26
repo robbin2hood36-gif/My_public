@@ -1,7 +1,7 @@
 # Krishna aur Arjun: Gita ka gyaan (20 second, 16:9, bina voiceover)
 
 5 shots x 4 second. Har shot ke liye pehle photo banaiye, phir usi photo ko "start frame" dekar video.
-Kisi bhi image-to-video tool mein chalega (Google Flow, ElevenLabs Image & Video, Kling, Seedance).
+Kisi bhi image-to-video tool mein chalega (Google Flow, Kling, Seedance).
 
 ## Step 1: character photo (sabse pehle, ek baar)
 
@@ -25,8 +25,14 @@ Yeh photo har shot mein reference image ki tarah dijiye, tabhi chehra aur kapde 
 
 **Negative prompt** (jahan box ho): extra arms, extra fingers, deformed hands, distorted face, text, subtitles, logo, watermark, modern objects, blood, wounds, talking.
 
-## Step 3: jodna
+## Yeh video kaise bani (bina subscription)
 
-`soundtrack.wav` 20 second ka hai aur inhi shot times par bana hai. Clips mil jaane par captions, awaaz aur cuts jodkar final MP4 banegi.
+`krishna-arjun-gita-20s.mp4` free open-source models se bani, bina GPU ke:
+
+1. Scene images: Z-Image-Turbo (Apache-2.0). Prompts `tools/prompts_zi.py`, images `scenes/`.
+2. Animation: LTX-Video 2B 0.9.8 distilled (apna open-weights license). Prompts `tools/prompts_ltx.py`. Start aur end frame dono wahi photo rakhne se character aur rath badalte nahi.
+3. Full HD: Real-ESRGAN animevideov3. Shot 2 aur 5 mein rath aur Krishna ji ki asli drawing har frame par lock ki gayi (`tools/track.py`, `tools/lock.py`), taaki dono mein ek hi rath rahe. Captions, dhool aur jodna: `tools/cap.js`, `tools/dust.py`, `tools/edit.sh`.
+
+Kuch images mein haath, rath aur pahiya baad mein haath se theek kiye gaye, isliye sirf prompts chalane se bilkul yahi image nahi aayegi. `soundtrack.wav` CC0 recordings se bana hai (`cues.json`). Koi voiceover nahi hai.
 
 Source: Bhagavad Gita 1.47 (dhanush rakhna), 2.10 (Krishna ka muskurana), 2.47 (karm aur phal), 2.37 (utho).
