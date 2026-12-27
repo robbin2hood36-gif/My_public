@@ -1,6 +1,6 @@
 # Bal Hanuman aur Suraj
 
-- `bal-hanuman-suraj-anime-60fps.mp4` (abhi render ho rahi hai, baad mein judegi): nayi film. 9:16, 1080x1920, 60 fps, kareeb 39 second. Koi music ya awaaz nahi, sirf sound effects.
+- `bal-hanuman-suraj-anime-60fps.mp4`: nayi film. 9:16, 1080x1920, 60 fps, kareeb 39 second. Koi music ya awaaz nahi, sirf sound effects.
 - `RESEARCH.md`: movement, physics, camera, transition, design, sound aur tools ki research, links ke saath.
 - `anime-60fps/`: nayi film ke scripts.
 - `bal-hanuman-suraj.mp4`, `src/`, `tools/`: purani 41 second wali film (24 fps).
