@@ -129,13 +129,13 @@ window.init = async (Wd, Hh) => {
   st = window.st = new Stage(Wd, Hh); const ld = n => Promise.all([loadModel(n, 'build/models2'), loadSkin(n), loadModel(n + '_c', 'build/models2')]); H = makeHanuman2(...await ld('hanuman')); K = makeValmiki2(...await ld('valmiki')); slab = W.slab(); st_ = staff(); po = pothi(); window.H = H; window.K = K;  for (const f of [H.face, K.face]) { const s0 = f.set; f.set = o => s0(o); }
   sets = { him: himalaya(), sea: ocean(), sky: heights(), deep: deep() }; for (const s of Object.values(sets)) { s.gl = new THREE.PointLight('#ffa648', 0, 14, 1.7); s.add(s.gl); } sets.him.head = W.strokeHead(); sets.him.add(sets.him.head); for (const s of Object.values(sets)) s.traverse(o => { if (o.isPoints) o.material.uniforms.h.value = Hh / 2; });
 };
-export function frame(t) {
+export function frame(t, clean) {
   let k = Object.keys(SHOT_T).find(k => t >= SHOT_T[k][0] && t < SHOT_T[k][1]) ?? 'end'; const [a, b] = SHOT_T[k], u = clamp((t - a) / (b - a)), set = { hook: 'sea', hookFace: 'sea', fly: 'sky', cast: 'sea', sink: 'deep', honour: 'sea', ram: 'sea', end: 'sea' }[k] ?? 'him', s = sets[set]; s.gl.intensity = 0; s.gl.color.set('#ffa648'); K.tear(0); if (s.head) s.head.visible = false; if (s.sea) { s.sea.u.t.value = t; s.sea.u.hit.value.z = -1; s.sea.u.glowC.value.z = 0; } if (s.sky) s.sky.material.uniforms.t.value = t; if (s.diya) s.diya.tick(t); s.dh?.forEach((d, i) => d.tick(t + i * 1.3));
   const o = SH[k](u, t); if (s.sea) { s.sea.position.set(st.camera.position.x, 0, st.camera.position.z - 30); } RIM.value.set(set === 'sea' ? '#ff9a5c' : set === 'deep' ? '#66d8e8' : '#bcd4ff').multiplyScalar(set === 'sea' ? .5 : .45);
   /* soft key that follows the face: key = strength at the face */
   if (o.on && o.key) { const E = o.on.m.lm.eye; o.on.root.updateMatrixWorld(true); const e = o.on.bone.head.localToWorld(V(...E).sub(o.on.bind.head)), c = st.camera.position, d = c.clone().sub(e), l = d.length(), r = V().crossVectors(V(0, 1, 0), d).normalize(); s.gl.color.set('#ffe0c2'); s.gl.position.copy(e).addScaledVector(d, .7).addScaledVector(r, -.45 * l).addScaledVector(V(0, 1, 0), .40 * l); s.gl.intensity = o.key * l ** 1.7; }
   if (o.on) { const E = o.on.m.lm.eye; o.on.root.updateMatrixWorld(true); o.focus = o.on.bone.head.localToWorld(V(...E).sub(o.on.bind.head)).distanceTo(st.camera.position); o.ao = false; }
   o.grade = { tint: '#fff9f0', shade: '#dfe8ff', ...o.grade, sat: (o.grade?.sat ?? 1.14) * .88 };
-  st.render(s, { ...o, focus: o.focus ? { d: o.focus, range: o.range, bokeh: o.bokeh * st.H / 1280 } : null, seed: (t * FPS) % 97 }); drawText(st.ctx, st.W, st.H, t); return st.out;
+  st.render(s, { ...o, focus: o.focus ? { d: o.focus, range: o.range, bokeh: o.bokeh * st.H / 1280 } : null, seed: (t * FPS) % 97 }); if (!clean) drawText(st.ctx, st.W, st.H, t); return st.out;
 }
-window.shot = ({ t, q = .93 }) => { const a = performance.now(), c = frame(t); window.ms = performance.now() - a; return c.toDataURL('image/jpeg', q); };
+window.shot = ({ t, q = .93, clean }) => { const a = performance.now(), c = frame(t, clean); window.ms = performance.now() - a; return c.toDataURL('image/jpeg', q); };
