@@ -91,10 +91,17 @@ def nz(P, f, s=0, o=1): return sum(vnoise(P, f * 2.1 ** k, s + k * 7) * .5 ** k 
 _e = h.part('helper-l-eye')[0]; ERR = float((_e[:, 1].max() - _e[:, 1].min()) / 2); EYC = (_e.max(0) + _e.min(0)) / 2; EYC[2] = _e[:, 2].max() - ERR
 def face_xy(P): return np.abs(P[:, 0]) / I_, (P[:, 1] - EYE[1]) / I_, (P[:, 2] - EYE[2]) / I_
 my = (MO[1] - EYE[1]) / I_ + .0105; ml = my - .0105; el = lambda x, y, cx, cy, rx, ry: np.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2); W_ = lambda w, *n: sum(w[:, bi[k]] for k in n)
+from scipy.spatial import cKDTree as KD_
+if HAN: _ev = np.zeros(len(h.v), bool); _ev[people.ears()] = True; _q = np.unique(h.f[h.g == 'body']); _q = _q[np.abs(h.v[_q, 0]) > .055 * I_]; _q = _q[np.abs(h.v[_q, 1] - EYE[1]) < .12 * I_]; EKD, EIN = KD_(h.v[_q] * np.where(h.v[_q, :1] < 0, np.array([-1., 1, 1]), 1)), _ev[_q].astype(float)
+def EARM(P):
+    """1 on the bare skin of the ears (P on the character's left side)"""
+    o = np.zeros(len(P)); k = np.where((P[:, 0] > .068 * I_) & (np.abs(P[:, 1] - EYE[1]) < .11 * I_))[0]
+    if len(k): d, i = EKD.query(P[k], k=4); w = 1 / (d + 1e-4); o[k] = ss(.82, .99, (EIN[i] * w).sum(1) / w.sum(1)) * np.maximum(ss(.077, .083, P[k, 0] / I_), ss(-.085, -.075, (P[k, 2] - EYE[2]) / I_))
+    return o
 def bare(P):
     """1 on the hairless face of the vanar"""
-    P = P * np.where(P[:, :1] < 0, np.array([-1., 1, 1]), 1); x, y, z = face_xy(P); w = (nz(P, 190, 3) - .5) * .14; D_ = np.stack([el(x, y, 0, my - .004, .041, .040), el(x, y, .030, .002, .034, .024), el(x, y, .027, -.030, .037, .036), el(x, y, 0, .002, .016, .030)]); d = -np.log(np.exp(-9 * D_).sum(0)) / 9 + .07; return ss(1.10, .86, d + w) * ss(-.060, -.030, z)
-FL = {'tawny': '#8f5b34', 'dark': '#4b2f1e', 'gold': '#b08454', 'cream': '#cbbda4', 'skin': '#a06f58', 'skinL': '#c0937b', 'rose': '#945245', 'lip': '#7a463c', 'palm': '#6f4a3c'} if HAN else {'skin': '#80604c', 'skinL': '#aa8669', 'rose': '#8f5a4b', 'lip': '#7d4f44', 'dark': '#4f3322', 'palm': '#b88560'}
+    P = P * np.where(P[:, :1] < 0, np.array([-1., 1, 1]), 1); x, y, z = face_xy(P); w = (nz(P, 190, 3) - .5) * .14; D_ = np.stack([el(x, y, 0, my + .002, .048, .036), el(x, y, .031, .004, .038, .029), el(x, y, .026, -.026, .038, .036), el(x, y, 0, .002, .016, .034)]); d = -np.log(np.exp(-9 * D_).sum(0)) / 9 + .07; return np.maximum(ss(1.10, .86, d + w) * ss(-.060, -.030, z), EARM(P))
+FL = {'tawny': '#8f5b34', 'dark': '#4b2f1e', 'gold': '#b08454', 'cream': '#cbbda4', 'skin': '#a8694a', 'skinL': '#c48763', 'rose': '#9c553c', 'lip': '#8a4a36', 'palm': '#6f4a3c'} if HAN else {'skin': '#80604c', 'skinL': '#aa8669', 'rose': '#8f5a4b', 'lip': '#7d4f44', 'dark': '#4f3322', 'palm': '#b88560'}
 FL = {k: col(c) for k, c in FL.items()}
 FING = [n for n in names if n[0] == 'f' and n[1:2].isdigit()]; GR = {'finger': FING, 'hand': ['handL', 'handR'], 'foot': ['footL', 'footR', 'toeL', 'toeR'], 'arm': ['armL', 'armR']}
 def groups(w): return np.stack([W_(w, *GR[k]) for k in ('finger', 'hand', 'foot', 'arm')], 1).astype(F)
@@ -114,7 +121,7 @@ def paint_head(P, N, c, w):
     C = mix(np.tile(FL['skin'], (len(P), 1)), FL['skinL'], .30 + .5 * ss(.3, .7, big)); C = mix(C, FL['rose'], (.30 * nose + .16 * cheek + .25 * ear) if HAN else (.42 * nose + .30 * cheek + .30 * ear)); C = mix(C, FL['lip'], (.50 if HAN else .72) * lip); C = mix(C, FL['rose'] * .55, (.06 if HAN else .32) * sock); ht = .5 + .20 * (po - .5) + .16 * (fine - .5); ro = .50 - .10 * nose - .14 * lip + .10 * (fine - .5)
     if HAN:
         m = bare(P); d = nrm(P - np.array([0, EYE[1] - .03 * I_, EYE[2] - .05])); st = nz(np.stack([np.arctan2(P[:, 0], P[:, 1] - EYE[1] + .02) * .11, np.linalg.norm(P - EYE * np.array([0, 1, 1]), axis=1) * .15, P[:, 2] * .2], 1), 420, 11, 2)
-        fu = mix(np.tile(FL['tawny'], (len(P), 1)), FL['gold'], ss(.3, .7, big)); fu = mix(fu, FL['cream'], .8 * ss(-.05, -.11, y + .2 * np.maximum(x - .03, 0)) * front * ss(-.1, .0, z + .06)); fu = mix(fu, FL['dark'], .30 * ss(1.2, .7, el(x, y, .034, .024, .030, .007)) * front); fu = fu * (.70 + .6 * st)[:, None]; C = mix(fu, C, m); ht = ht * m + (1 - m) * (.5 + .5 * (st - .5)); ro = ro * m + .8 * (1 - m)
+        fu = mix(np.tile(FL['tawny'], (len(P), 1)), FL['gold'], ss(.3, .7, big)); fu = mix(fu, FL['cream'], .8 * ss(-.05, -.11, y + .2 * np.maximum(x - .03, 0)) * front * ss(-.1, .0, z + .06)); fu = mix(fu, col('#a8601f'), .85 * ss(1.25, .55, el(x, y, .066, -.042, .026, .046)) * ss(-.11, -.06, z)); fu = mix(fu, col('#4a2a16'), .80 * ss(1.25, .8, np.abs(y - bro(x)) / .0062) * ss(.008, .014, x) * ss(.060, .052, x) * front); fu = fu * (.70 + .6 * st)[:, None]; C = mix(fu, C, m); ht = ht * m + (1 - m) * (.5 + .5 * (st - .5)); ro = ro * m + .8 * (1 - m)
     else:
         m = np.ones(len(P)); yy = y * I_; wv = (nz(P, 30, 21, 2) - .5) * .010; fr = ss(.030, .040, y) * ss(.078, .066, y) * ss(.046, .030, x) * front; ln = np.exp(-(np.abs(((yy + wv + .0012 * np.cos(P[:, 0] * 60)) / .0098) % 1 - .5) / .085) ** 2) * fr * ss(.25, .55, nz(P, 42, 22)); dx, dy = x - .047, y + .001; an = np.arctan2(dy, np.maximum(dx, 1e-4)); cr = np.exp(-(np.abs((an / .42 + .15 * np.sin(dx * 300)) % 1 - .5) / .11) ** 2) * ss(.001, .007, dx) * ss(.030, .014, dx) * ss(.024, .014, np.abs(dy)) * front
         L = np.maximum(ln * .85, cr * .7); C = mix(C, C * np.array([.45, .30, .27]), .70 * L); ht = ht - .34 * L; C = mix(C, FL['dark'], .16 * ss(.72, .90, nz(P, 260, 12, 2))); C = mix(C, np.array([.55, .50, .46], F), .30 * ss(-.045, -.06, y) * front)
@@ -147,6 +154,7 @@ def paint_hand(P, N, c, g):
                 kn[m] += near * fz_ * np.exp(-(a / (.0085 if j else .011)) ** 2) * (.8 if j else 1)
             if k > 1: t = np.clip(((p - H) @ nrm(Q_[0] - H)) / np.linalg.norm(Q_[0] - H), 0, 1); q = H + t[:, None] * (Q_[0] - H); dl = np.linalg.norm((p - q) - ((p - q) @ pn)[:, None] * pn, axis=1); ten[m] += dz_ * np.exp(-(dl / .0030) ** 2) * ss(.25, .6, t) * ss(1.02, .9, t)
     fold = np.clip(fold, 0, 1); kn = np.clip(kn, 0, 1); ve = ss(.060, .012, np.abs(nz(P, 34, 51, 2) - .5)) * ss(.5, .2, g[:, 0]); C = mix(C, FL['rose'] * .9, .34 * kn); C = mix(C, C * np.array([.42, .30, .28]), .72 * fold); C = C * (1 + .16 * ten)[:, None]; C = mix(C, C * np.array([.84, .86, .92]), (.10 if HAN else .45) * ve); return C, ht - .30 * fold + .16 * ten + (.05 if HAN else .14) * ve, np.clip(ro - .05 * kn, .2, 1), sk
+bro = lambda x: .0315 + .0095 * np.sin(np.clip((x - .010) / .046, 0, 1) * 2.5)
 def texture(name, f, uv, v, N, c, w, rect, W, H, fn):
     W, H = W // DR, H // DR; at = np.concatenate([v, N, c, groups(w)], 1).astype(F); ids, A, fill = texels(f, uv, rect, W, H, at); out = np.zeros((W * H, 6), F)
     for s in range(0, len(ids), 400000):
@@ -170,7 +178,7 @@ parts = {'body': part(v1, N1, f1, uv1, w1, ~hd1 & ~inm_(uv1, cen1) & ~hn1 & ~soc
 def teeth():
     o = []
     for nm, b in (('upper', 'head'), ('lower', 'jaw')):
-        tv, tf, tvt, tft, _ = h.part(f'helper-{nm}-teeth'); S, tf, tu = cc(len(tv), tf, tvt[tft]); tv = S @ tv; tv[:, 0] *= .88; W = np.zeros((len(tv), len(names))); W[:, bi[b]] = 1; o.append(part(tv, normals(tv, tf), tf, tu, W, np.ones(len(tf), bool), (0, 1, 0, 1)))
+        tv, tf, tvt, tft, _ = h.part(f'helper-{nm}-teeth'); S, tf, tu = cc(len(tv), tf, tvt[tft]); tv = S @ tv; tv[:, 0] *= .88; tv[:, 2] -= (.009 if nm == 'lower' else .004) * I_ * HAN; W = np.zeros((len(tv), len(names))); W[:, bi[b]] = 1; o.append(part(tv, normals(tv, tf), tf, tu, W, np.ones(len(tf), bool), (0, 1, 0, 1)))
     k = len(o[0]['v']); return {q: (np.concatenate([o[0][q], o[1][q]]) if q != 't' else np.concatenate([o[0]['t'], o[1]['t'] + k]).astype(np.uint32)) for q in ('v', 'n', 't', 'uv', 'si', 'sw')}
 parts['teeth'] = teeth()
 # ------------------------------------------------ hair: every strand is a tapered ribbon that carries the weights of its root
@@ -234,7 +242,7 @@ def eye_rim():
         # natural lashes, no kohl: upper lid ~120 in several rows, a quarter of the eye long, dipping forward and then curling up; lower lid fewer, shorter, finer
         for C_, n2, m, up1 in ((U2, nu, 124, 1), (L2, nl, 54, 0)):
             t = np.sort((np.arange(m) + .5) / m * .80 + .05 + rng.normal(0, .004, m)); t = t if up1 else 1 - t[::-1]; i = np.clip(t, 0, .999) * 89; i0 = i.astype(int); p2 = C_[i0] + (C_[i0 + 1] - C_[i0]) * (i - i0)[:, None] + n2[i0] * (.0001 + .0007 * rng.random(m))[:, None] * I_; A_, n, ww, mm = on(p2, .0001)
-            ou = ss(.80, .10, t) if up1 else ss(.20, .90, t); g_ = rng.normal(0, .10, m // 4 + 1)[np.arange(m) // 4]; fan = np.array([x, 0, 0]) * (.10 + .55 * ou + g_)[:, None]; L = ((.0058 + .0016 * ou) if up1 else (.0032 + .0008 * ou)) * np.sin(np.clip(t, .04, .96) * 3.14159) ** .25 * I_ * rng.uniform(.72, 1.08, m) * (1 if HAN else .7); z_ = np.array([0, 0, 1.])
+            ou = ss(.80, .10, t) if up1 else ss(.20, .90, t); g_ = rng.normal(0, .10, m // 4 + 1)[np.arange(m) // 4]; fan = np.array([x, 0, 0]) * (.10 + .55 * ou + g_)[:, None]; L = (((.0042 + .0014 * ou) if up1 else (.0020 + .0006 * ou)) if HAN else ((.0058 + .0016 * ou) if up1 else (.0032 + .0008 * ou))) * np.sin(np.clip(t, .04, .96) * 3.14159) ** .25 * I_ * rng.uniform(.72, 1.08, m) * (1 if HAN else .7); z_ = np.array([0, 0, 1.])
             strands.m = mm; line.append(strands(A_, n, ww, n * .6 + z_ * .7 + fan - up * (.12 if up1 else .35), L, 6, (lambda p, d, s, f=fan: d + up * (.10 + .42 * s) + f * .10) if up1 else (lambda p, d, s, f=fan: d + up * (-.16 + .22 * s) + f * .10), (.00030 if up1 else .00020) * I_, mix(np.tile(col('#3a2014') if HAN else col('#8d8276'), (m, 1)), col('#5f3a22') if HAN else col('#b9ae9f'), rng.random(m) ** 2), root_dark=.9, tip=1.15))
     return join(*line), join(*wet)
 say('fur')
@@ -248,17 +256,17 @@ if HAN:
     finger = [n for n in names if n[0] == 'f' and n[1:2].isdigit()]
     def fdens(c, N, w): return (1 - ss(.25, .6, W_(w, *finger))) * ss(.05, .09, c[:, 1]) * np.where((c[:, 1] < bpos[bi['hips']][1] - .10) & (c[:, 1] > .42), .0, 1) * (1 - .75 * W_(w, 'footL', 'footR')) * (1 - ss(.5, .9, W_(w, 'handL', 'handR')) * ss(-.1, .5, np.einsum('ij,j->i', N, np.array([0, -1., 0]))))
     P, N, w = roots(v2, N2, f2b, w2, 210000, fdens); C, *_ = paint_body(P, N, roots.c * np.array([.5, 1, 1]), groups(w)); d = flow_b(P, N, w); bl = belly(P, groups(w)); L = (.0095 + .004 * bl + .002 * ss(1.55, 1.68, P[:, 1]) * (1 - W_(w, 'armL', 'armR'))) * (1 - .45 * W_(w, 'handL', 'handR', 'foreTL', 'foreTR')) * rng.uniform(.7, 1.25, len(P)); parts['bodyFur'] = strands(P, N, w, d + N * .42, L, 2, lambda p, q, s: q - N * .30, .00155, C, root_dark=.80, tip=1.12, even=.5)
-    bro = lambda x: .0265 + .010 * np.sin(np.clip((x - .010) / .042, 0, 1) * 2.4)
     def hd(c, N, w): x, y, z = face_xy(c); return (1 - ss(.02, .30, bare(c))) * ss(.95, 1.15, np.minimum(el(x, y, .032, .001, .032, .022), np.minimum(el(x, y, 0, my, .038, .036), el(x, y, 0, -.02, .022, .030))) + 9 * (z < -.13)) * (1 - .93 * ss(.0108, .0066, np.abs(y + .0004 - bro(x))) * ss(.004, .010, x) * ss(.060, .052, x) * (z > -.06)) * ss(.055, .035, y - .02 * 0) * (1 + 1.4 * ss(.02, -.05, y)) * np.where(x > .088, .7, 1)
     def flow_h(P, N): x, y, z = face_xy(P); d = nrm(P - np.array([0, EYE[1] - .032 * I_, EYE[2] + .01])) + np.array([0, -.9, 0]) * ss(.0, -.05, y)[:, None] + np.array([0, -.15, -.9]) * ss(.0, -.05, z)[:, None]; return tang(d, N)
     P, N, w = roots(v2, N2, f2h, w2, 76000, hd); C, *_ = paint_head(P, N, roots.c * np.array([.4, 1, 1]), w); x, y, z = face_xy(P); edge = ss(.0, .6, 1 - bare(P)); wh = ss(.020, -.035, y) * ss(.036, .060, x) * ss(-.13, -.05, z); ch = ss(-.055, -.10, y) * ss(-.09, -.03, z); L = (.0055 + .0045 * ss(1.0, 1.5, el(x, y, 0, -.03, .055, .07)) + .013 * wh + .0035 * ch + .003 * ss(-.09, -.12, y)) * np.where(x > .078, .42, 1) * I_ * rng.uniform(.65, 1.25, len(P)); d = flow_h(P, N); parts['headFur'] = strands(P, N, w, d + N * .35, L, 3, lambda p, q, s: q + np.array([0, -.22, 0]) * np.minimum(L / .02, 1.4)[:, None] - N * .10, .0011 + .0006 * wh, C, clump=.28, clump_n=5200, root_dark=.78, tip=1.14, even=.5)
     # the mane behind the neck
-    def md(c, N, w): x, y, z = face_xy(c); return ss(-.085, -.105, z) * ss(-.075, -.045, y) * ss(.085, .06, y)
-    P, N, w = roots(v2, N2, f2h, w2, 15000, md); w = w * 0; w[:, bi['head']] = .55; w[:, bi['neck']] = .45; sg = X_(P); ph = rng.uniform(0, 6.28, len(P)); lk = nz(P, 46, 61) * 6.28; L = rng.uniform(.17, .32, len(P)) * (.8 + .4 * nz(P, 60, 62)); C = mix(np.tile(col('#3d2012'), (len(P), 1)), col('#8a5730'), rng.random(len(P)) ** 1.8)
-    parts['mane'] = strands(P, N, w, N * .6 + np.array([0, -.70, -.35]), L, 14, lambda p, q, s: q + np.array([0, -.42, 0]) + (np.array([-.05, 0, -.07]) * np.concatenate([sg, 0 * sg, 0 * sg + 1], 1)) * (1 - s) + (.12 + .34 * s) * np.stack([np.sin(p[:, 1] * 46 + lk * 2.2), 0 * ph, .7 * np.cos(p[:, 1] * 41 + lk * 1.7)], 1) + np.concatenate([sg * .22 * s * s, 0 * sg, 0 * sg - .10 * s * s], 1), .0019, C, clump=.66, clump_n=330, root_dark=.7, tip=1.15, flat=.5, lock=.5)
+    def md(c, N, w): x, y, z = face_xy(c); return ss(-.095, -.115, z) * ss(-.075, -.045, y) * ss(.085, .06, y) * (EARM(c * np.where(c[:, :1] < 0, np.array([-1., 1, 1]), 1)) < .02)
+    BACK = EYE[2] - .128 * I_                  # the long hair stays behind the ears
+    P, N, w = roots(v2, N2, f2h, w2, 21000, md); w = w * 0; w[:, bi['head']] = .55; w[:, bi['neck']] = .45; sg = X_(P); ph = rng.uniform(0, 6.28, len(P)); lk = nz(P, 46, 61) * 6.28; L = rng.uniform(.17, .32, len(P)) * (.8 + .4 * nz(P, 60, 62)); C = mix(np.tile(col('#20100a'), (len(P), 1)), col('#4e2d1a'), rng.random(len(P)) ** 1.8)
+    parts['mane'] = strands(P, N, w, N * .6 + np.array([0, -.70, -.35]), L, 14, lambda p, q, s: q + np.array([0, -.42, 0]) + (np.array([-.05, 0, -.07]) * np.concatenate([sg, 0 * sg, 0 * sg + 1], 1)) * (1 - s) + (.12 + .34 * s) * np.stack([np.sin(p[:, 1] * 46 + lk * 2.2), 0 * ph, .7 * np.cos(p[:, 1] * 41 + lk * 1.7)], 1) + np.concatenate([sg * (.20 * s * s + .34 * ss(.30, .05, s)), 0 * sg, 0 * sg - .06 * s * s], 1) + np.array([0, 0, -1.]) * (.80 * ss(BACK, BACK + .014, p[:, 2]) * ss(.045, .065, np.abs(p[:, 0])))[:, None], .0019, C, clump=.66, clump_n=330, root_dark=.7, tip=1.15, flat=.5, lock=.5)
     # brows
-    def bd(c, N, w): x, y, z = face_xy(c); q = y - bro(x); return ss(.0042, .0014, np.abs(q) * (1 + .9 * ss(.03, .05, x))) * ss(.007, .018, x) * ss(.056, .046, x) * ss(-.05, -.02, z)
-    P, N, w = roots(v2, N2, f2h, w2, 5200, bd); x, y, z = face_xy(P); d = X_(P) * np.array([1., 0, 0]) + up * (.75 * ss(.035, .012, x) - .25 * ss(.03, .055, x))[:, None]; brows = strands(P, N, w, tang(d, N) + N * .42, .0105 * I_ * rng.uniform(.75, 1.15, len(P)), 4, lambda p, q, s: q - N * .20, .00046, mix(np.tile(col('#3a2012'), (len(P), 1)), col('#6a4022'), rng.random(len(P)) ** 2), root_dark=.85, tip=1.5)
+    def bd(c, N, w): x, y, z = face_xy(c); q = y - bro(x); return ss(.0068, .0030, np.abs(q) * (1 + .8 * ss(.036, .056, x))) * ss(.007, .014, x) * ss(.060, .050, x) * ss(-.05, -.02, z)
+    P, N, w = roots(v2, N2, f2h, w2, 9000, bd); x, y, z = face_xy(P); d = X_(P) * np.array([1., 0, 0]) + up * (.75 * ss(.035, .012, x) - .25 * ss(.03, .055, x))[:, None]; brows = strands(P, N, w, tang(d, N) + N * .42, .0125 * I_ * rng.uniform(.75, 1.15, len(P)), 4, lambda p, q, s: q - N * .20, .00055, mix(np.tile(col('#4a2a16'), (len(P), 1)), col('#7a4a26'), rng.random(len(P)) ** 2), root_dark=.85, tip=1.5)
     parts['hair'] = brows; parts['lash'], parts['wet'] = eye_rim(); say('eye opening %.1f x %.1f mm, eyeball %.1f' % eye_rim.info)
 else:
     white, grey = col('#cbc2b4'), col('#6f675e'); hc = lambda n, g=.35: mix(np.tile(white, (n, 1)), grey, rng.random(n) ** 2 * g * 2)
