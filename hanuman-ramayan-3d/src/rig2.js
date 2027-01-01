@@ -42,16 +42,16 @@ export class Human extends Character {
       for (let j = 0; j < 3; j++) { const seg = J[j + 1].clone().sub(J[j]).normalize(), q = Q(); if (f === 1) q.setFromUnitVectors(seg, mix(P.thumb[j])); else { cum += P.curl[f - 2][j]; q.setFromUnitVectors(seg, F).premultiply(Q().setFromAxisAngle(ax, cum)); } this.bone[`f${f}${j + 1}${s}`].quaternion.copy(prev.clone().invert().multiply(q)); prev = q; } }
   }
   eyes(o) {
-    const E = this.m.lm.eye, r = this.m.lm.eyeR, em = [], hb = this.bind.head; for (const x of [1, -1]) { const m = eyeMat(o), e = mesh(new THREE.SphereGeometry(r * .984, 48, 32), m); e.castShadow = false; e.position.set(x * E[0], E[1], E[2]).sub(hb); this.bone.head.add(e); em.push([m, x]); }
+    const E = this.m.lm.eye, r = this.m.lm.eyeR, em = [], hb = this.bind.head; for (const x of [1, -1]) { const m = eyeMat(o), e = mesh(new THREE.SphereGeometry(r * .984, 48, 32), m); e.castShadow = false; e.position.set(x * E[0], E[1], E[2]).sub(hb); this.bone.head.add(e); em.push([m, x, e]); }
     const g = V(...E), T = {}; for (const n of ['browL', 'browR', 'cheekL', 'cheekR', 'lipUL', 'lipUR', 'lipDL', 'lipDR', 'risL', 'risR']) T[n] = this.bone[n].position.clone(); const k = this.m.lm.iod / .064; this.faceState = {};
     /** open 0..1 (.74 = at rest), look [x,y] rad, lift brow, tilt + = tender / - = stern, squint, smile, jaw */
     this.face = { set: ({ open = .74, look = [0, 0], lift = 0, tilt = 0, squint = 0, smile = o.smile ?? 0, jaw = 0, grief } = {}) => {
-      const cl = open < .74 ? 1 - open / .74 : -(open - .74) / .26 * .30, ly = look[1];
-      for (const s of ['L', 'R']) { const x = s === 'L' ? 1 : -1, B = this.bone; B['lidU' + s].quaternion.setFromAxisAngle(AX.x, Math.max(cl * o.close, -.14) + ly * .32 + squint * .07); B['lidD' + s].quaternion.setFromAxisAngle(AX.x, -Math.max(cl, 0) * .06 - squint * .14 - smile * .07 + ly * .12);
+      const cl = open < .74 ? 1 - open / .74 : -(open - .74) / .26 * .30, ly = look[1], shut = o.seal ? ((q) => q * q * (3 - 2 * q))(clamp((cl - .5) / .45)) : 0;      // large eyes: the last part of a blink seals both lids
+      for (const s of ['L', 'R']) { const x = s === 'L' ? 1 : -1, B = this.bone; B['lidU' + s].quaternion.setFromAxisAngle(AX.x, Math.max(cl * o.close + shut * .24, -.14) + ly * .32 * (1 - shut) + squint * .07); B['lidD' + s].quaternion.setFromAxisAngle(AX.x, -Math.max(cl, 0) * .06 - shut * .17 - squint * .14 - smile * .07 + ly * .12);
         const mv = (n, dx, dy, dz) => B[n + s].position.copy(T[n + s]).add(V(x * dx, dy, dz).multiplyScalar(.001 * k)); mv('brow', -Math.max(-tilt, 0) * 1.5, lift * 4.5 - Math.max(-tilt, 0) * 1.6, 0); B['brow' + s].quaternion.setFromAxisAngle(AX.z, -x * tilt * .16);
         mv('lipD', 0, (o.shut ?? 1.2) * (o.seal ? .62 + .22 * clamp(smile, 0, 1.2) : clamp(smile, 0, 1.2)) * clamp(1 - jaw * 4), 0); }
       for (const M of this.skinned) if (M.morphTargetInfluences) { M.morphTargetInfluences[0] = clamp(smile, -.3, 1.2) * .9; M.morphTargetInfluences[1] = clamp(grief ?? Math.max(tilt, 0) * .8, 0, 1.2); }
-      this.bone.jaw.quaternion.setFromAxisAngle(AX.x, jaw * .22); em.forEach(([m]) => { m.u.look.value.set(Math.sin(look[0]) * Math.cos(ly), -Math.sin(ly), Math.cos(look[0]) * Math.cos(ly)); m.u.lid.value = lerp(.40, .0, clamp(cl)); }); } }; this.face.set({});
+      this.bone.jaw.quaternion.setFromAxisAngle(AX.x, jaw * .22); em.forEach(([m, , e]) => { e?.scale.setScalar(1 - .07 * shut); m.u.look.value.set(Math.sin(look[0]) * Math.cos(ly), -Math.sin(ly), Math.cos(look[0]) * Math.cos(ly)); m.u.lid.value = lerp(.40, .0, clamp(cl)); }); } }; this.face.set({});
   }
   at(bone, obj, p, r) { const w = V(...p).sub(this.bind[bone]); obj.position.copy(w); if (r) obj.rotation.set(...r); this.bone[bone].add(obj); return obj; }
 }
