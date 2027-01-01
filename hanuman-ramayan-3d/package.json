@@ -1,0 +1,21 @@
+{
+  "name": "hanuman-ramayan-3d",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/cinzel": "^6.0.1",
+    "@fontsource/cinzel-decorative": "^6.0.0",
+    "@fontsource/noto-serif-devanagari": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.7",
+    "three": "^0.188.0"
+  }
+}

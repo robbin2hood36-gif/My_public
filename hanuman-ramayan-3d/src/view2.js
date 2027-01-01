@@ -1,0 +1,14 @@
+// turntable for the v2 characters, lit like a snowy morning
+import { THREE, Stage, V, C, envFrom, loadModel, RIM } from './core.js'; import * as R from './rig2.js'; import * as W from './world.js'; import { stand, standSage } from './rig.js';
+const WHO = new URLSearchParams(location.search); let st, sc, P = {}, key;
+window.init = async (w, h) => {
+  st = window.st = new Stage(w, h); sc = new THREE.Scene(); const d = V(-.62, .62, .62); sc.environment = envFrom(st.r, '#6f93c8', '#e9dccb', '#8d8fab', '#ffdcae', d, 1); sc.environmentIntensity = .62;
+  sc.add(W.sky('#5f84b4', '#b9cbe2', '#c8d2e4', { dir: d, cloud: '#fbeede', cov: .44, hz: .6 })); key = new THREE.DirectionalLight('#ffe3bd', 3.1); key.position.set(-2.6, 3.9, 3.0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { near: .1, far: 12 }); key.shadow.bias = -.0005; key.shadow.normalBias = .008; key.shadow.radius = 3.5; sc.add(key, key.target);
+  const f = new THREE.DirectionalLight('#8fb0ff', .75); f.position.set(3, 1.6, -2.2); sc.add(f, new THREE.HemisphereLight('#c4d4f2', '#8d88a4', .55)); const g = new THREE.Mesh(new THREE.CircleGeometry(30, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#eef1f8', roughness: 1 })); g.receiveShadow = true; sc.add(g); RIM.value.set('#c4d6ff').multiplyScalar(.5); window.V = V; window.THREE = THREE;
+};
+window.shot = async (o) => {
+  const n = o.who ?? 'hanuman'; if (!P[n]) { const [m, t, c] = await Promise.all([loadModel(n, 'build/models2'), R.loadSkin(n), loadModel(n + '_c', 'build/models2')]); P[n] = (n === 'hanuman' ? R.makeHanuman2 : R.makeValmiki2)(m, t, c); sc.add(P[n].root); } const h = P[n], t = o.t ?? 1; for (const k in P) P[k].root.visible = k === n;
+  h.reset(); for (const s of ['L', 'R']) { const x = s === 'L' ? 1 : -1; } (n === 'hanuman' ? R.stand : R.standSage)(h, t); if (o.pose) new Function('h', 'V', 't', o.pose)(h, V, t); h.face.set(o.face ?? {}); h.soft?.(t, {});
+  const { a = 0, d = 4.6, y = 1.2, ty = y, fov = 30 } = o, c = st.camera, q = Math.max(d * Math.tan(fov * .0087) * 1.5, .35); Object.assign(key.shadow.camera, { left: -q, right: q, top: q, bottom: -q }); key.shadow.camera.updateProjectionMatrix(); key.target.position.set(o.tx ?? 0, ty, 0); key.position.set(-2.6 + (o.tx ?? 0), ty + 2.8, 3.0); key.target.updateMatrixWorld();
+  c.fov = fov; c.position.set(Math.sin(a) * d, y, Math.cos(a) * d); c.position.x += o.tx ?? 0; c.lookAt(o.tx ?? 0, ty, o.tz ?? 0); const z = performance.now(); st.render(sc, { focus: { d: d - .08, range: o.range ?? .5, bokeh: 3 }, ao: o.ao ?? false, aoR: Math.min(.3, d * .07), aoI: 1.6, seed: t, grade: { sat: 1.0, expo: .95, tint: '#fff8ee', shade: '#dfe8ff', ...o.grade } }); window.ms = performance.now() - z; return st.out.toDataURL('image/jpeg', .94);
+};
