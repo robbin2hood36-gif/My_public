@@ -42,7 +42,7 @@ put(load(I + 'bell_shiva'), T['reveal'], -10, .5, ln=7, b=3.5); put(load(F + 'sw
 for k in range(3): put(filt(load(F + 'thud_soft'), None, 1400), T['steps'] + .35 + k * .873, -12, .15, pan=-.15 + .1 * k)
 sr_ = tuned(I + 'sarangi_phrase'); put(sr_, T['book'] + .6, -7.5, .5, ln=8.3, a=.5, b=2)
 put(tuned(I + 'sitar_pluck', (0, 7)), T['smile'] + .5, -9, .5)
-put(load(F + 'riser_soft'), T['lift'] - .2, -11, .3); put(load(F + 'hit_low'), T['lift'] + 1.0, -7, .3, b=1.2); put(load(I + 'dhol_beat'), T['lift'] + .9, -13, .2, ln=T['cast'] - T['lift'] + .8, a=.5, b=1)
+put(load(F + 'riser_soft'), T['lift'] - .2, -11, .3); put(load(F + 'thunder_rumble'), T['lift'] + .1, -13, .3); put(load(F + 'hit_low'), T['lift'] + 2.1, -7, .3, b=1.2); put(load(I + 'dhol_beat'), T['lift'] + .9, -13, .2, ln=T['cast'] - T['lift'] + .8, a=.5, b=1)
 for a in (.1, 2.1): put(load(F + 'whoosh_slit'), T['fly'] + a, -14, .2, pan=.3 - a * .25)
 put(load(I + 'conch_dark'), T['fly'] + .4, -12, .5, ln=5, a=.4, b=2)
 # throw, splash, the deep
