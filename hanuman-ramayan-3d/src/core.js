@@ -31,6 +31,7 @@ export function paint(m, o = {}) {
       .replace('#include <begin_vertex>', `#include <begin_vertex>\nvBind=${o.world ? '(modelMatrix*vec4(position,1.)).xyz' : 'position'};`);
     if (sway) { Object.assign(s.uniforms, sway.u); s.vertexShader = s.vertexShader.replace('varying vec3 vBind;', 'varying vec3 vBind;uniform vec3 uDir;uniform vec2 uFl;').replace('#include <skinning_vertex>', `{float l=max(${sway.len},0.),ph=uFl.x*2.3-l*11.+position.x*9.+position.z*5.;vec3 d=l*(uDir+vec3(0.,1.,0.))+vec3(sin(ph),0.,cos(ph*1.13+1.))*l*l*uFl.y*.22;${sway.lim ?? ''}transformed+=d;}
 #include <skinning_vertex>`); }
+    s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if(!(dot(normal,normal)>.25&&dot(normal,normal)<4.))normal=normalize(vNormal);');
     if (sqrtColor) s.vertexShader = s.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\nvColor.rgb*=vColor.rgb;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vBind;uniform vec3 uRim,uSub;${NOISE}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -38,9 +39,10 @@ export function paint(m, o = {}) {
       .replace('#include <opaque_fragment>', `
  {float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.);float fr=pow(1.-nv,3.2);outgoingLight+=uRim*fr*${rim.toFixed(2)}*(.35+.65*clamp(normal.y*.7+.5,0.,1.))*(.35+diffuseColor.rgb);
  outgoingLight+=uSub*diffuseColor.rgb*pow(1.-nv,1.5);}
+ if(!(dot(outgoingLight,vec3(1.))>=0.))outgoingLight=diffuseColor.rgb*.4;
  #include <opaque_fragment>`);
-    if (film) { s.uniforms.uSSS = { value: C(sss).multiplyScalar(sssK) }; s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', 'float rawNL = dot( geometryNormal, directLight.direction ); float dotNL = mix( saturate( rawNL ), smoothstep( -.06, .34, rawNL ) * ( .62 + .38 * saturate( rawNL ) ), ' + film.toFixed(2) + ' );')
-      .replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = ( vec3( dotNL ) + uSSS * max( smoothstep( -.42, .22, rawNL ) - smoothstep( -.02, .55, rawNL ), 0. ) ) * directLight.color;').replace('reflectedLight.directSpecular += irradiance * specularBRDF', 'reflectedLight.directSpecular += saturate( rawNL ) * directLight.color * min( specularBRDF, vec3( 4. ) )')).replace('uniform vec3 uRim,uSub;', 'uniform vec3 uRim,uSub,uSSS;'); }
+    if (film) { s.uniforms.uSSS = { value: C(sss).multiplyScalar(sssK) }; s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );', 'float rawNL = dot( geometryNormal, directLight.direction ); float dotNL = mix( saturate( rawNL ), smoothstep( -.26, .62, rawNL ) * ( .74 + .26 * saturate( rawNL ) ), ' + film.toFixed(2) + ' );')
+      .replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = ( vec3( dotNL ) + uSSS * max( smoothstep( -.55, .25, rawNL ) - smoothstep( -.05, .70, rawNL ), 0. ) ) * directLight.color;').replace('reflectedLight.directSpecular += irradiance * specularBRDF', 'reflectedLight.directSpecular += saturate( rawNL ) * directLight.color * min( specularBRDF, vec3( 4. ) )')).replace('uniform vec3 uRim,uSub;', 'uniform vec3 uRim,uSub,uSSS;'); }
     if (fur) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'));
     if (bump) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
  {vec3 q=vBind*${(scale * 2.2).toFixed(2)};float e=.08;float n0=fbm(q);vec3 g=vec3(fbm(q+vec3(e,0,0))-n0,fbm(q+vec3(0,e,0))-n0,fbm(q+vec3(0,0,e))-n0)/e;normal=normalize(normal-${bump.toFixed(2)}*(normalMatrixP*g));}`).replace('varying vec3 vBind;uniform', 'varying vec3 vBind;uniform mat3 normalMatrix;\n#define normalMatrixP normalMatrix\nuniform');
@@ -59,7 +61,7 @@ class Grade extends Effect {
  void mainImage(const in vec4 i,const in vec2 uv,out vec4 o){vec3 c=curve(max(i.rgb,0.));float l=dot(c,vec3(.2126,.7152,.0722));
  c=mix(c,c*c*(3.-2.*c),con);l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c=mix(c*shade,c*tint,smoothstep(.05,.75,l));
  vec2 q=(uv-.5)*vec2(1.05,1.);float v=smoothstep(.30,.80,length(q));c*=1.-vig*v;c+=(h(uv*917.)-.5)*gr;c=mix(c,vec3(1.,.96,.88),flash);c=mix(c,fade,fadeA);o=vec4(c,i.a);}`,
-      { blendFunction: BlendFunction.NORMAL, uniforms: new Map(Object.entries({ tint: C('#fff6e6'), shade: C('#e6ecff'), fade: C('#000000'), con: .38, vig: .62, expo: 1, sat: 1.12, fadeA: 0, gr: .018, seed: 0, flash: 0 }).map(([k, v]) => [k, new THREE.Uniform(v)])) });
+      { blendFunction: BlendFunction.NORMAL, uniforms: new Map(Object.entries({ tint: C('#fff6e6'), shade: C('#e6ecff'), fade: C('#000000'), con: .24, vig: .62, expo: 1, sat: 1.12, fadeA: 0, gr: .006, seed: 0, flash: 0 }).map(([k, v]) => [k, new THREE.Uniform(v)])) });
   }
   set(o) { for (const k in o) { const u = this.uniforms.get(k); if (u.value?.isColor) u.value.set(o[k]); else u.value = o[k]; } }
 }
@@ -74,7 +76,7 @@ export class Stage {
     this.ao = new N8AOPostPass(this.rp.mainScene ?? new THREE.Scene(), this.camera, W, H); Object.assign(this.ao.configuration, { aoRadius: .35, distanceFalloff: .6, intensity: 2.6, aoSamples: 8, denoiseSamples: 4, denoiseRadius: 10, halfRes: true, gammaCorrection: false }); this.ao.configuration.color = C('#1a1430');
     cp.addPass(this.ao);
     this.dof = new DepthOfFieldEffect(this.camera, { focusDistance: 3, focusRange: 1, bokehScale: 3, resolutionScale: .5 });
-    this.bloom = new BloomEffect({ luminanceThreshold: 1.0, luminanceSmoothing: .35, intensity: .8, mipmapBlur: true, radius: .72 });
+    this.bloom = new BloomEffect({ luminanceThreshold: .78, luminanceSmoothing: .55, intensity: .8, mipmapBlur: true, radius: .72 });
     this.grade = new Grade();
     this.dofPass = new EffectPass(this.camera, this.dof); cp.addPass(this.dofPass);
     this.lastPass = new EffectPass(this.camera, this.bloom, this.grade); cp.addPass(this.lastPass);
@@ -85,7 +87,7 @@ export class Stage {
     this.rp.mainScene = scene; this.ao.scene = scene; this.ao.camera = c; this.ao.enabled = o.ao !== false; this.ao.configuration.aoRadius = o.aoR ?? .35; this.ao.configuration.intensity = o.aoI ?? 2.6;
     const f = o.focus; this.dofPass.enabled = !!f;
     if (f) { const m = this.dof.cocMaterial; m.focusDistance = f.d; m.focusRange = f.range ?? f.d * .25; this.dof.bokehScale = f.bokeh ?? 3; }
-    this.bloom.intensity = o.bloom ?? .8; this.grade.set({ expo: .92, con: .38, vig: .55, sat: 1.14, fadeA: 0, flash: 0, fade: '#000000', tint: '#fff9f0', shade: '#e4ebff', seed: o.seed ?? 0, ...(o.grade || {}) });
+    this.bloom.intensity = o.bloom ?? .8; this.grade.set({ expo: .92, con: .24, vig: .55, sat: 1.14, fadeA: 0, flash: 0, fade: '#000000', tint: '#fff9f0', shade: '#e4ebff', seed: o.seed ?? 0, ...(o.grade || {}) });
     this.composer.render(1 / 30); this.ctx.drawImage(this.r.domElement, 0, 0);
   }
 }
